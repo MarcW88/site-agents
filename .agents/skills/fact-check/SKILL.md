@@ -1,71 +1,71 @@
 ---
 name: fact-check
-description: Verifieer product- en koffieclaims op italiaanse-percolator.nl in een aparte pass na de inhoudelijke rewrite.
+description: Vérifier les affirmations sur les produits et la thématique du site lors d’une passe dédiée après la révision de fond.
 license: MIT
 ---
 
-# Fact check — italiaanse-percolator.nl
+# Vérification factuelle
 
-Deze pass staat los van schrijven. Een claim is niet betrouwbaar omdat hij plausibel klinkt.
+Cette passe est indépendante de la rédaction. La vraisemblance d’une affirmation ne suffit pas à établir sa fiabilité.
 
-## Claims die altijd gecontroleerd moeten worden
+## Affirmations à vérifier systématiquement
 
-- materiaal (aluminium, RVS, coatings);
-- inhoud/capaciteit en cup-aanduidingen;
-- inductiecompatibiliteit;
-- vaatwasserbestendigheid;
-- warmtebronnen;
-- afmetingen en gewicht;
-- elektrische vermogens;
-- veiligheidsfuncties;
-- meegeleverde onderdelen;
-- modelvarianten;
-- garantie wanneer genoemd;
-- historische merkclaims;
-- vergelijkende claims zoals sneller, duurzamer, lichter of beter;
-- prijzen en beschikbaarheid wanneer als actueel gepresenteerd.
+- matériaux et revêtements, selon les exemples du `site-profile.md` ;
+- contenance, capacité et unités propres à la catégorie, selon ces exemples ;
+- compatibilité avec les équipements, selon ces exemples ;
+- compatibilité avec les modes de nettoyage, selon ces exemples ;
+- sources d’énergie compatibles, selon ces exemples ;
+- dimensions et poids ;
+- puissance électrique ;
+- fonctions de sécurité ;
+- pièces fournies ;
+- variantes du modèle ;
+- garantie lorsqu’elle est mentionnée ;
+- affirmations historiques sur les marques ;
+- affirmations comparatives telles que plus rapide, plus durable, plus léger ou meilleur ;
+- prix et disponibilité lorsqu’ils sont présentés comme actuels.
 
-## Bronnenhiërarchie
+## Hiérarchie des sources
 
-1. fabrikant / officiële handleiding;
-2. officiële distributeur;
-3. betrouwbare retailer voor actuele verkoopinformatie;
-4. onafhankelijke tests of vakbronnen;
-5. meerdere gebruikersbronnen voor ervaringspatronen.
+1. fabricant ou notice officielle ;
+2. distributeur officiel ;
+3. marchand fiable pour les informations commerciales actuelles ;
+4. essais indépendants ou sources spécialisées ;
+5. plusieurs sources utilisateurs pour établir des tendances d’usage.
 
-Gebruik geen andere affiliatepagina als primaire bron voor een productspecificatie als een officiële bron beschikbaar is.
+Lorsqu’une source officielle existe, privilégier celle-ci comme source primaire d’une caractéristique produit.
 
-## Proces
+## Procédure
 
-1. Extraheer alle verifieerbare claims.
-2. Label: hard fact / soft fact / vergelijking / ervaring / mening.
-3. Zoek een externe bron voor elke belangrijke claim.
-4. Geef status:
+1. Extraire toutes les affirmations vérifiables.
+2. Classer chaque affirmation comme fait établi, information à confirmer, comparaison, expérience ou opinion.
+3. Trouver une source externe pour chaque affirmation importante.
+4. Attribuer un statut :
    - CONFIRMED
    - PARTIAL
    - UNVERIFIED
    - CONTRADICTED
    - OUTDATED
-5. Corrigeer alleen op basis van bewijs.
-6. Laat onzekerheid zichtbaar; vul gaten niet op met modelkennis.
+5. Corriger uniquement sur la base de preuves.
+6. Rendre l’incertitude visible et laisser les lacunes ouvertes lorsque les sources ne permettent pas de les combler.
 
-## Belangrijke grens
+## Limite importante
 
-Gebruikerservaring mag niet transformeren in eigen ervaring.
+Attribuer les expériences aux utilisateurs qui les rapportent.
 
-"Gebruikers melden dat..." kan gerechtvaardigd zijn na voldoende brononderzoek.
-"Wij merkten dat..." is verboden zonder aantoonbare eigen test.
+« Des utilisateurs signalent que… » peut être justifié après un examen suffisant des sources.
+« Nous avons constaté que… » exige un test propre documenté.
 
-## Output
+## Livrable
 
-Maak een compact verificatielog:
+Produire un journal de vérification concis :
 
-| Claim | Status | Source | Action |
+| Affirmation | Statut | Source | Action |
 |---|---|---|---|
 
-Eindig met:
-- **Overall confidence**
-- **Corrections required**
-- **Claims to remove if unverifiable**
+Terminer par :
+- **Niveau de confiance global**
+- **Corrections requises**
+- **Affirmations à retirer si elles restent invérifiables**
 
-Pas daarna mag `natural-writing` draaien.
+Exécuter `natural-writing` uniquement après cette passe.

@@ -1,75 +1,75 @@
 ---
 name: natural-writing
-description: Verwijder onnatuurlijke AI-schrijfpatronen uit Nederlandse content van italiaanse-percolator.nl zonder feiten, zoekintentie of nuttige details te verliezen.
+description: Corriger les formulations artificielles dans la langue éditoriale du site en préservant les faits, l’intention de recherche et les détails utiles.
 license: MIT
 ---
 
-# Natural writing — Nederlands
+# Écriture naturelle
 
-Gebruik na inhoudelijke verbetering en fact-check. Dit is geen AI-detector en geen poging om detectietools te omzeilen. Het doel is betere redactie.
+Utiliser après la révision de fond et la vérification factuelle. Ce travail relève de la révision éditoriale. Il exclut la détection de textes générés et le contournement des outils de détection.
 
-## Hoofdregel
+## Règle principale
 
-Verander alleen passages die daadwerkelijk onnatuurlijk, generiek of repetitief zijn. Een concrete goede zin hoeft niet "menselijker" gemaakt te worden.
+Modifier uniquement les passages réellement artificiels, génériques ou répétitifs. Conserver les phrases concrètes et justes.
 
-## Veelvoorkomende patronen op deze site
+## Formulations fréquentes sur le site
 
-Flag en herstel waar relevant:
-- intro's die alleen de titel opnieuw formuleren;
-- "Of je nu ... of ..." openingen;
-- "Het is belangrijk om te weten dat...";
-- "In de wereld van...";
-- "Niet alleen X, maar ook Y" wanneer het niets toevoegt;
-- overdreven gebruik van "bovendien", "daarnaast", "echter", "kortom";
-- elk onderdeel met exact dezelfde lengte en opbouw;
-- drie voordelen gevolgd door drie nadelen puur om symmetrie te creëren;
-- generieke superlatieven zoals uitstekend, indrukwekkend, veelzijdig zonder bewijs;
-- zinnen die alles als "ideaal" of "perfect" presenteren;
-- conclusies die de hele pagina nog eens samenvatten;
-- opgeblazen formuleringen waar een concreet feit sterker is;
-- overmatige vetgedrukte labels en bulletlists;
-- repetitieve tegenstellingstructuren;
-- onnatuurlijk enthousiaste producttaal.
+Signaler et corriger selon le contexte :
+- les introductions qui reformulent le titre ;
+- les ouvertures « Que vous… ou que vous… » ;
+- « Il est important de savoir que… » ;
+- « Dans le monde de… » ;
+- les constructions « Non seulement X, mais aussi Y » lorsqu’elles n’apportent rien ;
+- l’accumulation de « de plus », « par ailleurs », « toutefois » ou « en bref » ;
+- les sections de longueur et de structure exactement identiques ;
+- les trois avantages suivis de trois inconvénients par simple souci de symétrie ;
+- les appréciations génériques telles que « excellent », « impressionnant » ou « polyvalent » sans preuve ;
+- les phrases qui présentent chaque option comme « idéale » ou « parfaite » ;
+- les conclusions qui répètent toute la page ;
+- les formulations grandiloquentes là où un fait concret serait plus informatif ;
+- l’excès de libellés en gras et de listes à puces ;
+- les constructions d’opposition répétitives ;
+- le ton artificiellement enthousiaste à propos des produits.
 
-## Nederlandse stijl
+## Style dans la langue éditoriale du site
 
-Voorkeur:
-- concreet;
-- nuchter;
-- deskundig maar niet afstandelijk;
-- direct antwoord op praktische vragen;
-- normale variatie in zinslengte;
-- vaktermen wanneer nuttig, gewone woorden wanneer mogelijk.
+Privilégier :
+- les formulations concrètes ;
+- un ton sobre ;
+- une expertise exprimée simplement ;
+- les réponses directes aux questions pratiques ;
+- une variation naturelle de la longueur des phrases ;
+- les termes techniques utiles et les mots courants dès qu’ils suffisent.
 
-Vermijd geforceerde spreektaal. "Menselijk" betekent niet slordig, grappig of informeel.
+Éviter le ton parlé forcé. Garder une langue naturelle, soignée et adaptée au contexte.
 
-## SEO-behoud
+## Préservation du SEO
 
-Tijdens deze pass:
-- verwijder geen belangrijk producttype of relevante zoekterm enkel voor stijlvariatie;
-- verander geen feitelijke claim zonder fact-check;
-- verander headings alleen als ze onnatuurlijk of inhoudelijk slecht zijn;
-- voeg geen nieuwe claims toe;
-- behoud interne links en productnamen.
+Pendant cette passe :
+- garder les types de produits importants et les termes de recherche pertinents, même lorsqu’ils se répètent ;
+- ne modifier une affirmation factuelle qu’après vérification ;
+- modifier les titres uniquement lorsqu’ils sont artificiels ou inadéquats sur le fond ;
+- éviter d’ajouter de nouvelles affirmations ;
+- conserver les liens internes et les noms de produits.
 
-## Rewriteprocedure
+## Procédure de réécriture
 
-1. Markeer problematische passages.
-2. Bepaal waarom ze onnatuurlijk zijn.
-3. Maak minimale gerichte edits.
-4. Herlees op ritme en herhaling.
-5. Controleer dat betekenis, bewijsniveau en zoekintentie gelijk zijn gebleven.
+1. Repérer les passages problématiques.
+2. Déterminer pourquoi ils paraissent artificiels.
+3. Faire des retouches minimales et ciblées.
+4. Relire pour vérifier le rythme et les répétitions.
+5. Vérifier que le sens, le niveau de preuve et l’intention de recherche sont conservés.
 
-## Output
+## Livrable
 
-Bij audit:
-- fragment;
-- patroon;
-- severity: high / medium / low;
-- aanbevolen wijziging.
+Pour un audit :
+- extrait ;
+- type de formulation ;
+- gravité : élevée, moyenne ou faible ;
+- modification recommandée.
 
-Bij rewrite:
-- volledige herziene passage;
-- korte wijzigingssamenvatting.
+Pour une réécriture :
+- passage révisé complet ;
+- bref récapitulatif des modifications.
 
-Geen score die beweert te bepalen of tekst door AI geschreven is.
+Aucun score prétendant établir qu’un texte a été rédigé par une IA.

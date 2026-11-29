@@ -1,67 +1,67 @@
 ---
 name: content-refresh
-description: Bepaal hoe een geselecteerde UPDATE-pagina van italiaanse-percolator.nl inhoudelijk moet worden hersteld zonder onnodige volledige rewrite.
+description: Déterminer comment corriger le contenu d’une page classée UPDATE en limitant la réécriture à ce qui est nécessaire.
 license: MIT
 ---
 
-# Content refresh — italiaanse-percolator.nl
+# Révision de contenu
 
-Gebruik alleen nadat `content-audit` de beslissing UPDATE heeft gegeven.
+Utiliser uniquement après une décision UPDATE de `content-audit`.
 
 ## Principe
 
-Behoud wat goed is. Herstel het probleem, niet automatisch de hele tekst.
+Conserver ce qui fonctionne. Corriger le problème en limitant la réécriture à ce qui est nécessaire.
 
-## Diagnose
+## Diagnostic
 
-Classificeer de belangrijkste oorzaak:
+Classer la cause principale :
 
-- **Intent drift:** de pagina beantwoordt niet meer wat de zoekopdracht vraagt.
-- **Thin value:** correcte maar oppervlakkige informatie zonder echte beslissingswaarde.
-- **Merchant duplication:** inhoud leunt te sterk op fabrikant- of winkelbeschrijvingen.
-- **Outdated:** specs, beschikbaarheid, modellen, compatibiliteit of adviezen zijn verouderd.
-- **Weak structure:** cruciale informatie staat te laat of verspreid.
-- **Cannibalization:** overlap met een andere URL.
-- **Generic prose:** veel tekst maar weinig concrete informatie.
-- **Trust gap:** productclaims of aanbevelingen zijn onvoldoende onderbouwd.
+- **Dérive d’intention :** la page ne répond plus à la requête.
+- **Faible valeur :** l’information est correcte mais superficielle et aide peu à décider.
+- **Duplication du discours marchand :** le contenu dépend trop des descriptions des fabricants ou des marchands.
+- **Obsolescence :** les caractéristiques, la disponibilité, les modèles, les compatibilités ou les conseils sont dépassés.
+- **Structure faible :** les informations cruciales arrivent trop tard ou sont dispersées.
+- **Cannibalisation :** une autre URL couvre la même intention.
+- **Prose générique :** le texte est long et contient peu d’informations concrètes.
+- **Manque de preuves :** les affirmations produits ou les recommandations sont insuffisamment étayées.
 
-## Refreshniveau
+## Niveau de révision
 
-### Light edit
-Voor kleine actualisaties, slechte passages of ontbrekende antwoorden. Behoud minstens 70% van bruikbare inhoud.
+### Révision légère
+Pour les petites mises à jour, les passages faibles ou les réponses manquantes. Conserver au moins 70 % du contenu utile.
 
-### Major revision
-Voor een goede URL met structurele inhoudsgaten. Herbouw secties, maar behoud sterke passages, bewezen headings en relevante interne links.
+### Révision majeure
+Pour une bonne URL dont le contenu présente des lacunes structurelles. Reconstruire les sections en conservant les passages solides, les titres qui ont fait leurs preuves et les liens internes pertinents.
 
-### Full rewrite
-Alleen wanneer de huidige tekst grotendeels duplicatief, generiek of verkeerd gericht is. De URL en zoekintentie blijven behouden tenzij expliciet anders besloten.
+### Réécriture complète
+Uniquement si le texte actuel est en grande partie redondant, générique ou mal ciblé. Préserver l’URL et l’intention de recherche, sauf décision contraire explicite.
 
-## Verplichte verbeteringen
+## Améliorations obligatoires
 
-Een herstelde pagina moet waar relevant duidelijk maken:
-- wat het product/type precies is;
-- voor wie het geschikt is;
-- wanneer je beter een alternatief kiest;
-- belangrijkste verschillen met relevante alternatieven;
-- praktische beperkingen;
-- compatibiliteit (bijv. inductie/gas/elektrisch) als dat relevant is;
-- onderhoud en gebruik alleen wanneer dit voor de keuze helpt;
-- welke claims uit primaire bronnen komen en welke uit gebruikerservaringen/synthese.
+La page révisée doit clarifier les points pertinents parmi les suivants :
+- ce qu’est précisément le produit ou le type de produit ;
+- à qui il convient ;
+- quand il vaut mieux choisir une alternative ;
+- les principales différences avec les alternatives pertinentes ;
+- les limites pratiques ;
+- la compatibilité, lorsqu’elle est pertinente, selon les exemples de `site-profile.md` ;
+- l’entretien et l’usage, uniquement si ces précisions aident à choisir ;
+- les affirmations issues de sources primaires et celles issues de retours d’utilisateurs ou d’une synthèse.
 
-## Niet doen
+## À éviter
 
-- extra FAQ's toevoegen puur voor SEO;
-- alle headings vervangen omdat een model dat "beter" vindt;
-- elk keywordvariant forceren;
-- bestaande concrete informatie vervangen door vage vloeiende tekst;
-- oude rankingtekst verwijderen zonder reden.
+- Ajouter des FAQ uniquement pour le SEO.
+- Remplacer tous les titres parce qu’un modèle les juge « meilleurs ».
+- Forcer toutes les variantes de mots-clés.
+- Remplacer des informations concrètes par un texte fluide mais vague.
+- Supprimer sans raison des passages existants qui contribuent au classement.
 
-## Output
+## Livrable
 
-Lever eerst een **refresh plan** met:
-1. wat blijft;
-2. wat wordt verwijderd;
-3. wat wordt herschreven;
-4. welke nieuwe informatie nodig is;
-5. welke claims eerst onderzocht moeten worden;
-6. aanbevolen refreshniveau.
+Fournir d’abord un **plan de révision** indiquant :
+1. ce qui est conservé ;
+2. ce qui est supprimé ;
+3. ce qui est réécrit ;
+4. les nouvelles informations nécessaires ;
+5. les affirmations à vérifier d’abord ;
+6. le niveau de révision recommandé.

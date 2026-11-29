@@ -1,68 +1,68 @@
 ---
 name: search-intent
-description: Bewaak zoekintentie, paginafunctie en on-page SEO bij herstel van Nederlandse content op italiaanse-percolator.nl.
+description: Préserver l’intention de recherche, la fonction de la page et le SEO on-page lors d’une révision du contenu du site.
 license: MIT
 ---
 
-# Search intent — italiaanse-percolator.nl
+# Intention de recherche
 
-## Doel
+## Objectif
 
-Een goede tekst die de verkeerde intentie bedient, is geen succesvolle herstelpagina.
+Une révision réussie doit répondre à la bonne intention, quelle que soit la qualité du texte.
 
-## Bepaal eerst
+## À déterminer d’abord
 
-Voor elke URL:
-- primaire query of querygroep;
-- intentie: informationeel, commercieel onderzoek, transactioneel of navigerend;
-- paginatype dat daarbij hoort;
-- belangrijkste vervolgvraag van de gebruiker.
+Pour chaque URL :
+- requête ou groupe de requêtes principal ;
+- intention informationnelle, de recherche commerciale, transactionnelle ou navigationnelle ;
+- type de page correspondant ;
+- principale question suivante de l’utilisateur.
 
-Gebruik GSC/SERP-data wanneer beschikbaar. Raad de targetquery niet wanneer historische data beschikbaar kan zijn.
+Utiliser les données GSC et SERP lorsqu’elles sont disponibles. Rechercher les données historiques susceptibles d’exister avant d’inférer la requête cible.
 
-## Typische site-intenties
+## Intentions typiques du site
 
-### Informationeel
-Voorbeelden: hoe werkt een percolator, percolator schoonmaken, welke koffie voor mokapot.
+### Informationnelle
+Consulter les requêtes informationnelles de la section « Exemples de référence » de `site-profile.md`.
 
-Antwoord vroeg en praktisch. Productlinks zijn secundair.
+Répondre tôt et concrètement. Les liens produits sont secondaires.
 
-### Commercieel onderzoek
-Voorbeelden: beste percolator, Bialetti vs ..., percolator voor inductie.
+### Recherche commerciale
+Consulter les requêtes commerciales de la section « Exemples de référence » de `site-profile.md`.
 
-Geef selectiecriteria, verschillen, beperkingen en aanbevelingen per use case.
+Donner les critères de sélection, les différences, les limites et les recommandations par cas d’usage.
 
-### Product / model
-De gebruiker wil weten of een specifiek model bij hem past. Focus op eigenschappen die de aankoopbeslissing veranderen, niet op een lang merkverhaal.
+### Produit ou modèle
+L’utilisateur veut savoir si un modèle précis lui convient. Se concentrer sur les caractéristiques qui changent la décision d’achat et limiter l’histoire de la marque à ce qu’elle apporte à cette décision.
 
-### Categorie / merk
-Help oriënteren binnen het assortiment en leid logisch naar relevante subpagina's.
+### Catégorie ou marque
+Aider le lecteur à s’orienter dans l’assortiment et à rejoindre les sous-pages pertinentes.
 
-## On-page regels
+## Règles on-page
 
-- Titel en H1 moeten dezelfde hoofdintentie ondersteunen, niet noodzakelijk exact dezelfde woorden bevatten.
-- Noem het hoofdonderwerp vroeg en natuurlijk.
-- H2's moeten echte beslisvragen of deelonderwerpen vertegenwoordigen.
-- Voeg geen headings toe enkel om keywordvarianten te plaatsen.
-- Gebruik synoniemen alleen wanneer Nederlanders ze echt gebruiken.
-- Behoud sterke interne links; voeg alleen links toe die de volgende logische stap helpen.
-- Meta description is voor CTR, niet voor keyword stuffing.
-- Geen verplichte woordenaantallen.
+- Le titre et le H1 doivent servir la même intention principale. Leur formulation peut différer.
+- Nommer le sujet principal tôt et naturellement.
+- Les H2 correspondent à de véritables questions de décision ou à des sous-sujets.
+- Éviter les titres ajoutés uniquement pour placer des variantes de mots-clés.
+- Employer uniquement les synonymes réellement utilisés dans la langue éditoriale du site.
+- Conserver les liens internes utiles et ajouter uniquement ceux qui aident le lecteur à franchir la prochaine étape logique.
+- Rédiger la méta-description pour susciter un clic pertinent, en évitant le bourrage de mots-clés.
+- Aucun nombre de mots obligatoire.
 
-## Cannibalisatiecheck
+## Contrôle de la cannibalisation
 
-Flag wanneer meerdere repo-pagina's dezelfde primaire intentie lijken te bedienen. Geef aan:
-- welke URL waarschijnlijk primair moet zijn;
-- wat de andere URL uniek zou moeten maken;
-- of MERGE waarschijnlijk beter is.
+Signaler les pages du dépôt qui semblent répondre à la même intention principale. Indiquer :
+- quelle URL devrait probablement être la page principale ;
+- ce qui devrait différencier l’autre URL ;
+- si une décision MERGE est probablement préférable.
 
-## Output
+## Livrable
 
-1. **Primary intent**
-2. **Primary query/topic**
-3. **User decision/problem**
-4. **Correct page type**
-5. **Intent gaps**
-6. **Sections that do not serve intent**
-7. **Internal-link opportunities**
-8. **Cannibalization risk**
+1. **Intention principale**
+2. **Requête ou sujet principal**
+3. **Décision ou problème de l’utilisateur**
+4. **Type de page approprié**
+5. **Lacunes dans la réponse à l’intention**
+6. **Sections qui ne servent pas l’intention**
+7. **Possibilités de maillage interne**
+8. **Risque de cannibalisation**

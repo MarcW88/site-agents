@@ -1,68 +1,68 @@
 ---
 name: editorial-qa
-description: Laatste publicatiegate voor herstelde content van de site in site-profile.md.
+description: Dernière validation avant publication des contenus révisés du site défini dans site-profile.md.
 license: MIT
 ---
 
-# Editorial QA
+# Contrôle qualité éditorial
 
-Gebruik als laatste stap. Deze skill schrijft de pagina niet opnieuw tenzij een kleine fout direct corrigeerbaar is.
+Utiliser en dernière étape. Limiter les interventions aux erreurs mineures immédiatement corrigeables.
 
-## Gate 1 — Intent
+## Validation 1 — Intention
 
-PASS wanneer:
-- pagina één duidelijke primaire intentie heeft;
-- het antwoord of de beslissingshulp vroeg genoeg komt;
-- secties die niets bijdragen verwijderd zijn.
+PASS si :
+- la page répond à une intention principale claire ;
+- la réponse ou l’aide à la décision arrive assez tôt ;
+- les sections sans apport ont été supprimées.
 
-## Gate 2 — Original affiliate value
+## Validation 2 — Valeur éditoriale en affiliation
 
-PASS wanneer:
-- content duidelijk meer biedt dan fabrikant/merchanttekst;
-- aanbevelingen criteria en beperkingen bevatten;
-- affiliate links niet de enige waarde zijn;
-- er geen gefingeerde first-hand ervaring staat.
+PASS si :
+- le contenu apporte clairement davantage que les descriptions du fabricant ou du marchand ;
+- les recommandations présentent leurs critères et leurs limites ;
+- la page apporte une valeur propre au-delà des liens affiliés ;
+- toute expérience directe revendiquée est réelle.
 
-## Gate 3 — Factuality
+## Validation 3 — Exactitude factuelle
 
-PASS wanneer:
-- belangrijke productspecificaties geverifieerd zijn;
-- onzekere claims gekwalificeerd of verwijderd zijn;
-- prijzen niet als duurzaam vaststaand worden gepresenteerd;
-- vergelijkingen bewijsbaar of duidelijk als redactioneel oordeel gemarkeerd zijn.
+PASS si :
+- les caractéristiques produit importantes sont vérifiées ;
+- les affirmations incertaines sont nuancées ou retirées ;
+- les prix sont présentés comme susceptibles d’évoluer ;
+- les comparaisons sont étayées ou clairement présentées comme un avis éditorial.
 
-## Gate 4 — Natural Dutch
+## Validation 4 — Langue naturelle
 
-PASS wanneer:
-- tekst natuurlijk Nederlands leest;
-- geen opvallende clusters generieke AI-formuleringen aanwezig zijn;
-- zins- en alinearitme niet mechanisch is;
-- producttaal niet overdreven promotioneel is;
-- intro en conclusie informatie toevoegen.
+PASS si :
+- le texte paraît naturel dans la langue éditoriale indiquée dans `site-profile.md` ;
+- le texte est exempt d’accumulations visibles de formulations génériques d’IA ;
+- le rythme des phrases et paragraphes varie naturellement ;
+- le vocabulaire produit reste mesuré ;
+- l’introduction et la conclusion apportent de l’information.
 
-## Gate 5 — SEO preservation
+## Validation 5 — Préservation du SEO
 
-PASS wanneer:
-- primaire intentie en onderwerp behouden zijn;
-- title/H1/hoofdonderwerp coherent zijn;
-- interne links logisch blijven;
-- geen nieuwe cannibalisatie is ontstaan;
-- relevante termen natuurlijk aanwezig zijn;
-- er geen keyword stuffing is.
+PASS si :
+- l’intention principale et le sujet sont préservés ;
+- le titre, le H1 et le sujet principal sont cohérents ;
+- les liens internes gardent leur logique ;
+- aucun nouveau chevauchement d’intention ne crée de cannibalisation ;
+- les termes pertinents sont intégrés naturellement ;
+- le texte est exempt de bourrage de mots-clés.
 
-## Gate 6 — User usefulness
+## Validation 6 — Utilité pour le lecteur
 
-Stel de eindvraag:
+Poser la question finale :
 
-**Zou deze pagina nog steeds nuttig zijn als alle affiliate links verdwenen?**
+**La page resterait-elle utile si tous les liens affiliés disparaissaient ?**
 
-Zo nee: FAIL.
+Si la réponse est non : FAIL.
 
-Controleer ook:
-- Kan de lezer na deze pagina een betere keuze maken?
-- Is duidelijk wanneer een ander product geschikter is?
-- Zijn concrete details makkelijker te vinden dan vóór de rewrite?
-- Is er echte informatie toegevoegd in plaats van alleen nieuwe formuleringen?
+Vérifier aussi :
+- Le lecteur peut-il faire un meilleur choix après avoir lu la page ?
+- La page indique-t-elle quand un autre produit convient mieux ?
+- Les détails concrets sont-ils plus faciles à trouver qu’avant la révision ?
+- La révision apporte-t-elle de véritables informations au lecteur ?
 
 ## Gate 7 — Décision d'image éditoriale
 
@@ -75,19 +75,19 @@ PASS lorsque l'une des deux décisions est explicitement prise :
 
 Ne jamais créer une image IA uniquement pour remplir la page. Ne jamais utiliser une image générée comme preuve d'un test, comme photo fidèle d'un produit précis, comme capture d'interface ou comme représentation de marque.
 
-## Eindoutput
+## Livrable final
 
 ### PASS
-Geef:
-- status PASS;
-- 3 belangrijkste verbeteringen;
-- resterende kleine risico's.
+Indiquer :
+- le statut PASS ;
+- les trois améliorations principales ;
+- les risques mineurs restants.
 
 ### FAIL
-Geef:
-- status FAIL;
-- failing gates;
-- concrete blockers;
-- naar welke skill teruggekeerd moet worden.
+Indiquer :
+- le statut FAIL ;
+- les validations en échec ;
+- les points bloquants concrets ;
+- le skill à reprendre.
 
-Een FAIL mag niet automatisch in een volledige rewrite veranderen.
+Un FAIL ne déclenche jamais automatiquement une réécriture complète.

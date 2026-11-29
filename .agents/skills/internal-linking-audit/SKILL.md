@@ -67,8 +67,8 @@ Prefer JSON for nested candidate links:
 {
   "brand": {
     "name": "Example",
-    "domain": "https://example.com",
-    "sitemap": "https://example.com/sitemap.xml",
+    "domain": "https://example.invalid",
+    "sitemap": "https://example.invalid/sitemap.xml",
     "locale": "en-US"
   },
   "crawl_mode": "basic",

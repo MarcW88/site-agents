@@ -1,6 +1,6 @@
 project:
   name: "example-site"
-  domain: "https://example.com"
+  domain: "https://example.invalid"
   language: "fr"
 
 content:

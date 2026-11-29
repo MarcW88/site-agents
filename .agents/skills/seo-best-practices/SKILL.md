@@ -207,13 +207,13 @@ Check `package.json` and project structure:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page Title — Site Name</title>
   <meta name="description" content="Concise 150-160 character description of page content." />
-  <link rel="canonical" href="https://example.com/page" />
+  <link rel="canonical" href="https://example.invalid/page" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Page Title" />
   <meta property="og:description" content="Description for social sharing." />
-  <meta property="og:image" content="https://example.com/og-image.jpg" />
-  <meta property="og:url" content="https://example.com/page" />
+  <meta property="og:image" content="https://example.invalid/og-image.jpg" />
+  <meta property="og:url" content="https://example.invalid/page" />
   <meta property="og:type" content="website" />
 
   <!-- Twitter Card -->
@@ -235,13 +235,13 @@ Check `package.json` and project structure:
   },
   "datePublished": "2026-03-14",
   "dateModified": "2026-03-14",
-  "image": "https://example.com/article-image.jpg",
+  "image": "https://example.invalid/article-image.jpg",
   "publisher": {
     "@type": "Organization",
     "name": "Site Name",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://example.com/logo.png"
+      "url": "https://example.invalid/logo.png"
     }
   }
 }
@@ -266,7 +266,7 @@ function BlogPost({ post }: { post: Post }) {
       <Head>
         <title>{post.title} — Blog</title>
         <meta head-key="description" name="description" content={post.excerpt} />
-        <link rel="canonical" href={`https://example.com/blog/${post.slug}`} />
+        <link rel="canonical" href={`https://example.invalid/blog/${post.slug}`} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:image" content={post.image} />
@@ -336,11 +336,11 @@ Each rule file contains:
 
 ## References
 
-- [Google Search Central](https://developers.google.com/search) - Official Google SEO documentation
+- Google Search Central - Official Google SEO documentation
 - [web.dev Core Web Vitals](https://web.dev/articles/vitals) - CWV measurement and optimization
 - [Schema.org](https://schema.org/) - Structured data vocabulary
 - [Open Graph Protocol](https://ogp.me/) - Social sharing meta tags
-- [Google Rich Results Test](https://search.google.com/test/rich-results) - Structured data validation
+- Google Rich Results Test - Structured data validation
 
 ## Full Compiled Document
 

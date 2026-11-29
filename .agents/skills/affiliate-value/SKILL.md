@@ -1,80 +1,71 @@
 ---
 name: affiliate-value
-description: Verhoog de originele beslissingswaarde van product-, review- en vergelijkingscontent op italiaanse-percolator.nl zonder fake hands-on ervaring.
+description: Renforcer la valeur d’aide à la décision des fiches produits, avis et comparatifs du site sans inventer d’expérience directe.
 license: MIT
 ---
 
-# Affiliate value — italiaanse-percolator.nl
+# Valeur éditoriale en affiliation
 
-Gebruik voor productreviews, koopgidsen, categoriepagina's en vergelijkingen.
+Utiliser pour les avis produits, les guides d’achat, les pages de catégorie et les comparatifs.
 
-## Kernregel
+## Règle principale
 
-De pagina moet nuttig blijven wanneer alle affiliate links worden verwijderd.
+La page doit rester utile si tous les liens affiliés sont retirés.
 
-Een herschreven merchantbeschrijving is geen toegevoegde waarde.
+Une simple reformulation de la description du marchand ne suffit pas à apporter une valeur propre.
 
-## Evidence levels
+## Niveaux de preuve
 
-Label informatie intern volgens deze niveaus:
+Classer les informations en interne selon ces niveaux :
 
-### A — primaire productspecificatie
-Officiële fabrikantdocumentatie, handleiding of productspecificatie.
+### A — Caractéristique produit issue d’une source primaire
+Documentation officielle du fabricant, notice ou fiche technique.
 
-### B — betrouwbare retailers / distributeurs
-Gebruik voor beschikbaarheid of aanvullende specificaties, maar controleer tegen de fabrikant als bronnen botsen.
+### B — Marchands ou distributeurs fiables
+Utiliser pour la disponibilité ou les caractéristiques complémentaires. En cas de contradiction, vérifier auprès du fabricant.
 
-### C — gebruikerservaring
-Patronen uit meerdere geloofwaardige gebruikersreviews of communities. Presenteer als ervaring van gebruikers, niet als eigen test.
+### C — Expérience utilisateur
+Tendances issues de plusieurs avis ou communautés crédibles. Les présenter comme expériences rapportées par les utilisateurs.
 
-### D — eigen test
-Alleen gebruiken wanneer de gebruiker aantoonbare first-hand testdata, foto's, metingen of notities heeft aangeleverd.
+### D — Test propre
+Utiliser uniquement si l’utilisateur a fourni des données de test direct vérifiables, des photos, des mesures ou des notes.
 
-Zonder D nooit schrijven: "we hebben getest", "in onze test", "wij merkten", "na weken gebruik".
+Sans niveau D, ne jamais écrire « nous avons testé », « dans notre test », « nous avons remarqué » ou « après plusieurs semaines d’utilisation ».
 
-## Verplichte beslissingswaarde
+## Aide à la décision obligatoire
 
-Bij een product of aanbeveling moeten waar relevant minstens deze vragen beantwoord worden:
-- Voor wie is dit een goede keuze?
-- Voor wie niet?
-- Wat is het belangrijkste voordeel?
-- Wat is de belangrijkste beperking?
-- Welke alternatieven zijn logisch en waarom?
-- Welke eigenschap verandert de aankoopbeslissing echt?
-- Zijn er compatibiliteitsproblemen?
-- Welke specs klinken belangrijk maar maken in de praktijk weinig verschil?
+Pour chaque produit ou recommandation, répondre au moins aux questions pertinentes parmi les suivantes :
+- À qui ce choix convient-il ?
+- À qui ne convient-il pas ?
+- Quel est le principal avantage ?
+- Quelle est la principale limite ?
+- Quelles alternatives sont pertinentes et pourquoi ?
+- Quelle caractéristique change réellement la décision d’achat ?
+- Y a-t-il des problèmes de compatibilité ?
+- Quelles caractéristiques semblent importantes mais changent peu de choses en pratique ?
 
-## Productvergelijkingen
+## Comparaisons de produits
 
-Vergelijk producten op vooraf gekozen criteria. Kies criteria vóór de winnaar.
+Comparer les produits selon des critères fixés à l’avance. Choisir les critères avant le gagnant.
 
-Voor mokapots/percolators kunnen relevante criteria zijn:
-- warmtebron en inductiecompatibiliteit;
-- materiaal;
-- bruikbare capaciteit versus marketingmaat;
-- onderhoud;
-- onderdelen/rubbers/filters;
-- ergonomie;
-- snelheid en gebruiksgemak;
-- prijsniveau;
-- beschikbaarheid van vervangonderdelen.
+Pour les catégories couvertes, consulter les critères illustrés dans la section « Exemples de référence » de `site-profile.md`.
 
-Gebruik alleen criteria die relevant zijn voor de specifieke query.
+Retenir uniquement les critères pertinents pour la requête précise.
 
-## Affiliate-integriteit
+## Intégrité de l’affiliation
 
-- Rangschik een product niet hoger enkel omdat de commissie aantrekkelijker is.
-- Verberg nadelen niet.
-- Presenteer prijs als momentopname tenzij dynamische data beschikbaar is.
-- Noem een product niet "beste" zonder expliciete criteria.
-- Maak duidelijk wanneer een oordeel gebaseerd is op deskresearch in plaats van eigen test.
+- Ne jamais mieux classer un produit au seul motif que la commission est plus élevée.
+- Présenter les inconvénients.
+- Présenter le prix comme un relevé ponctuel, sauf si des données dynamiques sont disponibles.
+- Justifier toute désignation de « meilleur » par des critères explicites.
+- Préciser lorsqu’un avis repose sur une recherche documentaire.
 
-## Output
+## Livrable
 
-Geef vóór een rewrite:
-1. **Unique value already present**
-2. **Merchant-like content to remove**
-3. **Missing decision information**
-4. **Evidence needed**
-5. **Claims that must be qualified**
-6. **Recommended comparison criteria**
+Avant la réécriture, fournir :
+1. **Valeur originale déjà présente**
+2. **Contenu de type marchand à retirer**
+3. **Informations manquantes pour décider**
+4. **Preuves nécessaires**
+5. **Affirmations à nuancer**
+6. **Critères de comparaison recommandés**

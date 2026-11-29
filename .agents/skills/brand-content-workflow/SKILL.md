@@ -236,7 +236,7 @@ Utiliser dans cet ordre :
 
 `humanizer` orchestre déjà les passes associées `better-usage`, `academic-voice`, `writing-cadence` et `non-autoregressive-writing-pass` lorsque nécessaire. Ne pas les exécuter une deuxième fois par réflexe.
 
-Pour les pages marques françaises, ne pas utiliser `natural-writing` comme étape obligatoire : ce skill est spécifique au néerlandais et reste présent pour les workflows qui en dépendent encore.
+Pour les pages marques françaises, `natural-writing` reste facultatif. Il est disponible pour les workflows qui en dépendent.
 
 La finition doit pouvoir modifier la structure si elle apparaît mécanique, mais **elle ne peut ajouter aucun fait qui n'existe pas dans les preuves**.
 
