@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Validate editorial traces for changed rendered HTML pages."""
+"""Validate editorial traces for changed rendered HTML pages.
+
+The site config maps each section to active (boolean) and paths (repository-
+relative glob patterns covering that section, including when inactive).
+A page at section/slug/index.html or section/slug.html uses
+.content/runs/slug.json. The trace records workflow, type, optional boolean
+context flags from the workflow specification, and ordered steps. Each step
+contains name, status, checked, corrected and evidence. PUBLISH_REVIEW also
+records result, rendered_html and the SHA-256 of that HTML as rendered_sha256.
+"""
 
 import argparse
 from fnmatch import fnmatchcase

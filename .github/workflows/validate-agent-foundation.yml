@@ -59,5 +59,4 @@ jobs:
           persist-credentials: false
       - name: Check editorial execution fixture
         run: |
-          mode=$(cat .github/fixtures/editorial-execution-mode)
-          python3 tests/editorial-execution-fixture.py "$mode" "$GITHUB_STEP_SUMMARY"
+          python3 tests/editorial-execution-fixture.py complete "$GITHUB_STEP_SUMMARY"
