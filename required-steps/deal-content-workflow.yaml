@@ -1,0 +1,70 @@
+{
+  "workflow": "deal-content-workflow",
+  "source": ".agents/skills/deal-content-workflow/SKILL.md",
+  "steps": [
+    {
+      "name": "audit",
+      "when": "existing"
+    },
+    {
+      "name": "intention"
+    },
+    {
+      "name": "content-refresh",
+      "when": "refresh"
+    },
+    {
+      "name": "evidence-register"
+    },
+    {
+      "name": "offer-classification"
+    },
+    {
+      "name": "reference-price"
+    },
+    {
+      "name": "product-context",
+      "when": "product-context"
+    },
+    {
+      "name": "evidence-based-reviews",
+      "when": "experiential"
+    },
+    {
+      "name": "affiliate-value"
+    },
+    {
+      "name": "freshness"
+    },
+    {
+      "name": "brief"
+    },
+    {
+      "name": "writing"
+    },
+    {
+      "name": "fact-check"
+    },
+    {
+      "name": "humanizer"
+    },
+    {
+      "name": "general-writing"
+    },
+    {
+      "name": "anti-ai-slop"
+    },
+    {
+      "name": "internal-linking-audit"
+    },
+    {
+      "name": "seo"
+    },
+    {
+      "name": "editorial-qa"
+    },
+    {
+      "name": "PUBLISH_REVIEW"
+    }
+  ]
+}
