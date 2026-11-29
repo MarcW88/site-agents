@@ -9,7 +9,7 @@ jobs:
   generic:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - run: bash scripts/check-generic.sh
@@ -17,7 +17,7 @@ jobs:
   sync-and-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -27,7 +27,16 @@ jobs:
           git update-ref refs/tags/v0.0.0 HEAD
           export SITE_AGENTS_REMOTE="$PWD"
           git init -q "$fixture"
-          cp templates/site-profile.md "$fixture/site-profile.md"
+          case "$(cat .github/fixtures/phase2-case)" in
+            template)
+              cp templates/site-profile.md "$fixture/site-profile.md"
+              ;;
+            missing-skill)
+              sed -n '1p; /^## /{p;s/^.*/\nDonnée du site de test.\n/p;}' templates/site-profile.md > "$fixture/site-profile.md"
+              printf '%s\n' 'Utiliser `inexistant-workflow`.' > "$fixture/AGENTS.md"
+              ;;
+            *) exit 1 ;;
+          esac
           scripts_dir="$PWD/scripts"
           cd "$fixture"
           bash "$scripts_dir/sync-agents.sh" v0.0.0

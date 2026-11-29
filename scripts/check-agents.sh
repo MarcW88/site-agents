@@ -14,7 +14,7 @@ trap 'rm -rf -- "$scratch"' EXIT
 git init -q "$scratch"
 (cd "$scratch" && bash "$scripts/sync-agents.sh" "$version")
 
-python3 - "$scratch" <<'PY'
+python3 - "$scratch" "$scripts" <<'PY'
 import re
 import sys
 from pathlib import Path
@@ -60,30 +60,59 @@ required = (
     "Marques", "Sources prioritaires", "Frontières éditoriales",
     "Alternatives hors thématique",
 )
+def read_sections(path):
+    return dict(re.findall(
+        r"^##[ \t]+([^\n]+)\n(.*?)(?=^#{1,2}[ \t]|\Z)",
+        path.read_text(encoding="utf-8"),
+        flags=re.MULTILINE | re.DOTALL,
+    ))
+
+
+def normalized_lines(text):
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    return [re.sub(r"\s+", "", line) for line in text.splitlines() if line.strip()]
+
+
+central_scripts = Path(sys.argv[2])
+template = read_sections(central_scripts.parent / "templates/site-profile.md")
 if not profile.is_file():
     errors.append("site-profile.md est absent.")
 else:
-    sections = dict(re.findall(
-        r"^##[ \t]+([^\n]+)\n(.*?)(?=^#{1,2}[ \t]|\Z)",
-        profile.read_text(encoding="utf-8"),
-        flags=re.MULTILINE | re.DOTALL,
-    ))
+    sections = read_sections(profile)
     for heading in required:
-        body = re.sub(r"<!--.*?-->", "", sections.get(heading, ""), flags=re.DOTALL)
-        if not body.strip():
+        lines = normalized_lines(sections.get(heading, ""))
+        if not lines:
             errors.append(f"Section absente ou vide dans site-profile.md : {heading}")
+        elif lines == ["NEEDS_OWNER_INPUT"]:
+            print(f"AVERTISSEMENT : site-profile.md / {heading} : NEEDS_OWNER_INPUT", file=sys.stderr)
+        elif set(lines) & set(normalized_lines(template[heading])):
+            errors.append(f"Texte du modèle dans site-profile.md : {heading}")
 
 pattern = re.compile(r"\.agents/skills/[a-zA-Z0-9_.-]+/SKILL\.md")
+skill_name = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`")
+allowlist = {
+    line.strip()
+    for line in (central_scripts / "skill-ref-allowlist.txt").read_text(encoding="utf-8").splitlines()
+    if line.strip() and not line.lstrip().startswith("#")
+}
+agent_instructions = Path("AGENTS.md")
+workflow_skills = sorted(actual_root.glob("skills/*-workflow/SKILL.md"))
 workflows = Path(".github/workflows")
 for path in (
-    Path("AGENTS.md"),
+    agent_instructions,
+    *workflow_skills,
     *sorted(workflows.glob("*.yml")),
     *sorted(workflows.glob("*.yaml")),
 ):
     if path.is_file():
-        for reference in sorted(set(pattern.findall(path.read_text(encoding="utf-8")))):
+        content = path.read_text(encoding="utf-8")
+        for reference in sorted(set(pattern.findall(content))):
             if not Path(reference).is_file():
                 errors.append(f"Skill introuvable dans {path} : {reference}")
+        if path == agent_instructions or path in workflow_skills:
+            for name in sorted(set(skill_name.findall(content)) - allowlist):
+                if not (actual_root / "skills" / name).is_dir():
+                    errors.append(f"Skill introuvable dans {path} : {name}")
 
 if errors:
     for error in errors:
