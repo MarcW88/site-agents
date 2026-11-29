@@ -10,6 +10,10 @@ on:
         required: false
         type: string
         default: editorial-execution.json
+      all_validators:
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,7 +36,13 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EXECUTION_CONFIG: ${{ inputs.config }}
+          ALL_VALIDATORS: ${{ inputs.all_validators || github.event_name == 'schedule' }}
         run: |
+          if [[ "$ALL_VALIDATORS" == true ]]; then
+            selection=(--all-validators)
+          else
+            selection=(--base "$BASE_SHA")
+          fi
           python3 .site-agents-checker/scripts/check-execution.py \
-            --base "$BASE_SHA" --config "$EXECUTION_CONFIG" \
+            "${selection[@]}" --config "$EXECUTION_CONFIG" \
             --summary "$GITHUB_STEP_SUMMARY"

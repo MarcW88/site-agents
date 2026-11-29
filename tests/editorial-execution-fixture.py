@@ -26,6 +26,7 @@ CLASSIFICATION_HTML = (
     '<p>Voir le prix.</p><!-- INLINE_AFFILIATE:fixture:SUBJECT:END -->'
     '</body></html>\n'
 )
+VALIDATOR_CASES = {"validator-touched", "validator-untouched", "validator-all"}
 CLASSIFICATION_EDITS = {
     "technical": ("</head>", '<link rel="stylesheet" href="/fixture.css"></head>'),
     "affiliate-block": ("Voir le prix.", "Consulter le marchand."),
@@ -75,19 +76,26 @@ def run(mode, summary=None, execution="pr"):
         git(root, "commit", "-qm", "test: create published page fixture")
         base = git(root, "rev-parse", "HEAD")
 
-        source.write_text("TITLE = 'Fixture'\n", encoding="utf-8")
+        untouched = mode in {"validator-untouched", "validator-all"}
+        if not untouched:
+            source.write_text("TITLE = 'Fixture'\n", encoding="utf-8")
         config = {
             section: {
                 "active": section == "brand" and mode != "inactive",
                 "paths": [f"{folder}/*.html"],
                 "source_paths": [SOURCE] if section == "brand" else [],
-                "render_command": "true" if mode == "no-render" else "python3 render.py",
+                "render_command": "true" if mode == "no-render" or mode in CLASSIFICATION_EDITS else "python3 render.py",
             }
             for section, folder in (
                 ("guide", "guides"), ("usage", "usages"), ("comparison", "comparatifs"),
                 ("brand", "marques"), ("deal", "bons-plans"), ("trust", "confiance"),
             )
         }
+        if mode in VALIDATOR_CASES:
+            config["brand"]["validate_command"] = (
+                "python3 -c 'import sys; print(*range(25), sep=chr(10), flush=True); "
+                "print(\"fixture validator failure\", file=sys.stderr, flush=True); sys.exit(1)'"
+            )
         (root / "editorial-execution.json").write_text(json.dumps(config), encoding="utf-8")
         files = [SOURCE, "editorial-execution.json"]
         if mode != "missing-trace" and mode not in CLASSIFICATION_EDITS:
@@ -109,6 +117,8 @@ def run(mode, summary=None, execution="pr"):
                    "--root", str(root), "--base", base]
         if mode == "post-merge" or execution == "post-merge":
             command.extend(["--post-merge"])
+        if mode == "validator-all":
+            command.append("--all-validators")
         if summary:
             command.extend(["--summary", summary])
         return subprocess.run(command, check=False).returncode
