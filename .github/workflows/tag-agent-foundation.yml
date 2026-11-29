@@ -1,0 +1,37 @@
+name: Tag agent foundation
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - name: Publish version on the merge commit
+        run: |
+          version=$(cat VERSION)
+          if [[ ! "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "VERSION invalide : $version" >&2
+            exit 1
+          fi
+
+          ref="refs/tags/$version"
+          existing=$(git ls-remote --refs origin "$ref")
+          if [[ -z "$existing" ]]; then
+            git push origin "HEAD:$ref"
+          else
+            git fetch --no-tags origin "$ref"
+            if [[ "$(git rev-parse 'FETCH_HEAD^{commit}')" != "$(git rev-parse HEAD)" ]]; then
+              echo "Le tag $version existe déjà sur un autre commit." >&2
+              exit 1
+            fi
+          fi

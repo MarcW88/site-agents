@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+scripts=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+cd "$(git rev-parse --show-toplevel)"
+if [[ ! -f agents.lock ]]; then
+    printf 'agents.lock est absent.\n' >&2
+    exit 1
+fi
+
+version=$(cat agents.lock)
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+git init -q "$scratch"
+(cd "$scratch" && bash "$scripts/sync-agents.sh" "$version")
+
+python3 - "$scratch" "$scripts" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+expected_root = Path(sys.argv[1]) / ".agents"
+actual_root = Path(".agents")
+errors = []
+
+
+def entries(root):
+    if root.is_symlink():
+        errors.append(f"Lien symbolique interdit : {root}")
+        return {}
+
+    files = {}
+    for path in root.rglob("*"):
+        relative = path.relative_to(root)
+        if path.is_symlink():
+            errors.append(f"Lien symbolique interdit : {relative}")
+        elif path.is_file():
+            files[relative] = path
+    return files
+
+
+expected = entries(expected_root)
+actual = entries(actual_root)
+for path in sorted(expected.keys() - actual.keys()):
+    errors.append(f"Fichier manquant : .agents/{path}")
+for path in sorted(actual.keys() - expected.keys()):
+    errors.append(f"Fichier ajouté : .agents/{path}")
+for path in sorted(expected.keys() & actual.keys()):
+    expected_file = expected[path]
+    actual_file = actual[path]
+    if (
+        actual_file.read_bytes() != expected_file.read_bytes()
+        or (actual_file.stat().st_mode & 0o111) != (expected_file.stat().st_mode & 0o111)
+    ):
+        errors.append(f"Fichier modifié : .agents/{path}")
+
+profile = Path("site-profile.md")
+required = (
+    "Domaine", "Thématique", "Rubriques actives", "Exemples de référence",
+    "Marques", "Sources prioritaires", "Frontières éditoriales",
+    "Alternatives hors thématique",
+)
+def read_sections(path):
+    return dict(re.findall(
+        r"^##[ \t]+([^\n]+)\n(.*?)(?=^#{1,2}[ \t]|\Z)",
+        path.read_text(encoding="utf-8"),
+        flags=re.MULTILINE | re.DOTALL,
+    ))
+
+
+def normalized_lines(text):
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    return [re.sub(r"\s+", "", line) for line in text.splitlines() if line.strip()]
+
+
+central_scripts = Path(sys.argv[2])
+template = read_sections(central_scripts.parent / "templates/site-profile.md")
+if not profile.is_file():
+    errors.append("site-profile.md est absent.")
+else:
+    sections = read_sections(profile)
+    for heading in required:
+        lines = normalized_lines(sections.get(heading, ""))
+        if not lines:
+            errors.append(f"Section absente ou vide dans site-profile.md : {heading}")
+        elif lines == ["NEEDS_OWNER_INPUT"]:
+            print(f"AVERTISSEMENT : site-profile.md / {heading} : NEEDS_OWNER_INPUT", file=sys.stderr)
+        elif set(lines) & set(normalized_lines(template[heading])):
+            errors.append(f"Texte du modèle dans site-profile.md : {heading}")
+
+pattern = re.compile(r"\.agents/skills/[a-zA-Z0-9_.-]+/SKILL\.md")
+skill_name = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`")
+allowlist = {
+    line.strip()
+    for line in (central_scripts / "skill-ref-allowlist.txt").read_text(encoding="utf-8").splitlines()
+    if line.strip() and not line.lstrip().startswith("#")
+}
+agent_instructions = Path("AGENTS.md")
+workflow_skills = sorted(actual_root.glob("skills/*-workflow/SKILL.md"))
+workflows = Path(".github/workflows")
+for path in (
+    agent_instructions,
+    *workflow_skills,
+    *sorted(workflows.glob("*.yml")),
+    *sorted(workflows.glob("*.yaml")),
+):
+    if path.is_file():
+        content = path.read_text(encoding="utf-8")
+        for reference in sorted(set(pattern.findall(content))):
+            if not Path(reference).is_file():
+                errors.append(f"Skill introuvable dans {path} : {reference}")
+        if path == agent_instructions or path in workflow_skills:
+            for name in sorted(set(skill_name.findall(content)) - allowlist):
+                if not (actual_root / "skills" / name).is_dir():
+                    errors.append(f"Skill introuvable dans {path} : {name}")
+
+if errors:
+    for error in errors:
+        print(error, file=sys.stderr)
+    sys.exit(1)
+PY
