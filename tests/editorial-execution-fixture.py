@@ -18,6 +18,20 @@ page.parent.mkdir(parents=True, exist_ok=True)
 page.write_text(f'<!doctype html><title>{TITLE}</title>\\n', encoding='utf-8')
 """
 PAGE = "marques/product/index.html"
+CLASSIFICATION_HTML = (
+    '<!doctype html><html><head><title>Fixture</title>'
+    '<meta name="robots" content="index,follow"></head>'
+    '<body><p>Phrase d’origine.</p>'
+    '<!-- INLINE_AFFILIATE:fixture:SUBJECT:START -->'
+    '<p>Voir le prix.</p><!-- INLINE_AFFILIATE:fixture:SUBJECT:END -->'
+    '</body></html>\n'
+)
+CLASSIFICATION_EDITS = {
+    "technical": ("</head>", '<link rel="stylesheet" href="/fixture.css"></head>'),
+    "affiliate-block": ("Voir le prix.", "Consulter le marchand."),
+    "text-change": ("Phrase d’origine.", "Phrase modifiée."),
+    "robots-change": ("index,follow", "noindex,follow"),
+}
 STEPS = (
     "audit", "intention", "evidence-register", "affiliate-value", "justified-plan",
     "writing", "fact-check", "humanizer", "general-writing", "anti-ai-slop",
@@ -44,7 +58,7 @@ def trace(mode):
     return {"workflow": "brand-content-workflow", "type": "PRODUCT", "steps": steps}
 
 
-def run(mode, summary=None):
+def run(mode, summary=None, execution="pr"):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         git(root, "init", "-q")
@@ -55,6 +69,8 @@ def run(mode, summary=None):
         (root / "render.py").write_text(RENDERER, encoding="utf-8")
         source.write_text("TITLE = 'Before'\n", encoding="utf-8")
         subprocess.run([sys.executable, "render.py"], cwd=root, check=True)
+        if mode in CLASSIFICATION_EDITS:
+            page.write_text(CLASSIFICATION_HTML, encoding="utf-8")
         git(root, "add", SOURCE, "render.py", PAGE)
         git(root, "commit", "-qm", "test: create published page fixture")
         base = git(root, "rev-parse", "HEAD")
@@ -74,20 +90,24 @@ def run(mode, summary=None):
         }
         (root / "editorial-execution.json").write_text(json.dumps(config), encoding="utf-8")
         files = [SOURCE, "editorial-execution.json"]
-        if mode != "missing-trace":
+        if mode != "missing-trace" and mode not in CLASSIFICATION_EDITS:
             trace_path = root / ".content/runs/brand/product.json"
             trace_path.parent.mkdir(parents=True)
             trace_path.write_text(json.dumps(trace(mode)), encoding="utf-8")
             files.append(str(trace_path.relative_to(root)))
         if mode == "outside":
             (root / "outside.html").write_text(HTML, encoding="utf-8")
+        if mode in CLASSIFICATION_EDITS:
+            before, after = CLASSIFICATION_EDITS[mode]
+            page.write_text(CLASSIFICATION_HTML.replace(before, after), encoding="utf-8")
+            files = [str(page.relative_to(root)), "editorial-execution.json"]
         git(root, "add", *files)
-        git(root, "commit", "-qm", "test: edit content module without generated HTML")
+        git(root, "commit", "-qm", "test: change editorial fixture")
         if mode == "post-merge":
             page.write_text(HTML.replace("Fixture", "Tampered"), encoding="utf-8")
         command = [sys.executable, str(CENTRAL / "scripts/check-execution.py"),
                    "--root", str(root), "--base", base]
-        if mode == "post-merge":
+        if mode == "post-merge" or execution == "post-merge":
             command.extend(["--post-merge"])
         if summary:
             command.extend(["--summary", summary])

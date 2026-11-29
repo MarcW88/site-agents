@@ -17,6 +17,7 @@ of that HTML as rendered_sha256.
 import argparse
 from fnmatch import fnmatchcase
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -80,6 +81,109 @@ def get_routes(config, section):
     sources = paths_for(value, "source_paths")
     command = required_text(value, "render_command")
     return value["active"], routes, sources, command
+
+
+GENERATED_BLOCK = re.compile(
+    r"<!--\s*(?P<marker>(?:PRODUCT_MODULE|INLINE_AFFILIATE):[^<>\n]+):START\s*-->"
+    r".*?<!--\s*(?P=marker):END\s*-->",
+    re.DOTALL,
+)
+HIDDEN_TEXT_TAGS = {"script", "style", "template", "noscript"}
+TEXT_BOUNDARY_TAGS = {
+    "article", "aside", "blockquote", "br", "dd", "div", "dl", "dt",
+    "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5",
+    "h6", "header", "hr", "li", "main", "nav", "ol", "p", "pre",
+    "section", "table", "td", "th", "tr", "ul",
+}
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
+
+
+class EditorialHTML(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_head = False
+        self.in_body = False
+        self.has_body = False
+        self.in_title = False
+        self.hidden = []
+        self.title = []
+        self.body = []
+        self.implicit_body = []
+        self.metadata = {"description": [], "robots": [], "canonical": []}
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if self.hidden or tag in HIDDEN_TEXT_TAGS or "hidden" in attributes:
+            if tag not in VOID_TAGS:
+                self.hidden.append(tag)
+            return
+        if tag in TEXT_BOUNDARY_TAGS:
+            self.handle_data(" ")
+        if tag == "head":
+            self.in_head = True
+        elif tag == "body":
+            self.in_body = self.has_body = True
+        elif not self.in_body:
+            if tag == "title":
+                self.in_title = True
+            elif tag == "meta":
+                name = (attributes.get("name") or "").lower()
+                if name in ("description", "robots"):
+                    self.metadata[name].append((attributes.get("content") or "").strip())
+            elif tag == "link" and "canonical" in (attributes.get("rel") or "").lower().split():
+                self.metadata["canonical"].append((attributes.get("href") or "").strip())
+
+    def handle_endtag(self, tag):
+        if self.hidden:
+            if tag in self.hidden:
+                while self.hidden.pop() != tag:
+                    pass
+            return
+        if tag in TEXT_BOUNDARY_TAGS:
+            self.handle_data(" ")
+        if tag == "head":
+            self.in_head = False
+        elif tag == "body":
+            self.in_body = False
+        elif tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.hidden:
+            return
+        if self.in_title:
+            self.title.append(data)
+        elif self.in_body:
+            self.body.append(data)
+        elif not self.in_head:
+            self.implicit_body.append(data)
+
+    def signature(self):
+        body = self.body if self.has_body else self.implicit_body
+        return (" ".join("".join(body).split()), " ".join("".join(self.title).split()),
+                tuple(sorted(self.metadata["description"])),
+                tuple(sorted(self.metadata["robots"])),
+                tuple(sorted(self.metadata["canonical"])))
+
+
+def editorial_signature(html):
+    parser = EditorialHTML()
+    parser.feed(GENERATED_BLOCK.sub("", html))
+    parser.close()
+    return parser.signature()
+
+
+def is_editorial_change(root, base, page, status):
+    rendered = (root / page).resolve()
+    if not rendered.is_relative_to(root) or not rendered.is_file():
+        raise ValueError(f"HTML rendu introuvable : {page}")
+    if status == "A":
+        return True
+    before = subprocess.check_output(["git", "show", f"{base}:{page}"], cwd=root).decode("utf-8")
+    return editorial_signature(before) != editorial_signature(rendered.read_text(encoding="utf-8"))
 
 
 def validate_trace(root, page, status, section):
@@ -172,6 +276,7 @@ def validate(root, base, head, config_path, post_merge):
 
     rendered = {section: [] for section in SECTIONS}
     outside = []
+    technical = []
     for page, status in changed_html(root, base).items():
         matching = [
             section for section, (_, patterns, _, _) in routes.items()
@@ -186,8 +291,11 @@ def validate(root, base, head, config_path, post_merge):
                     raise ValueError("Le chemin correspond à plusieurs rubriques.")
                 if not routes[section][0]:
                     raise ValueError("Page modifiée dans une rubrique non activée.")
-                validate_trace(root, page, status, section)
-            except (OSError, ValueError) as error:
+                if is_editorial_change(root, base, page, status):
+                    validate_trace(root, page, status, section)
+                else:
+                    technical.append(page)
+            except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 errors[section].append(f"{page} : {error}")
 
     summary = ["| Rubrique ou page | État |", "| --- | --- |"]
@@ -205,8 +313,9 @@ def validate(root, base, head, config_path, post_merge):
             for error in errors[section]:
                 print(f"{section}: {error}", file=sys.stderr)
         summary.append(f"| {section} | {state} |")
-    for page in sorted(outside):
-        summary.append(f"| `{page.replace('|', '&#124;')}` | HORS RUBRIQUE |")
+    for pages, state in ((technical, "TECHNIQUE"), (outside, "HORS RUBRIQUE")):
+        for page in sorted(pages):
+            summary.append(f"| `{page.replace('|', '&#124;')}` | {state} |")
     print("\n".join(summary))
     return success, summary
 
