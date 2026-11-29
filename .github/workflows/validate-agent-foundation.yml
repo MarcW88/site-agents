@@ -27,16 +27,25 @@ jobs:
           git update-ref refs/tags/v0.0.0 HEAD
           export SITE_AGENTS_REMOTE="$PWD"
           git init -q "$fixture"
-          case "$(cat .github/fixtures/phase2-case)" in
-            template)
-              cp templates/site-profile.md "$fixture/site-profile.md"
-              ;;
-            missing-skill)
-              sed -n '1p; /^## /{p;s/^.*/\nDonnée du site de test.\n/p;}' templates/site-profile.md > "$fixture/site-profile.md"
-              printf '%s\n' 'Utiliser `inexistant-workflow`.' > "$fixture/AGENTS.md"
-              ;;
-            *) exit 1 ;;
-          esac
+          cat > "$fixture/site-profile.md" <<'PROFILE'
+          # Profil de test
+          ## Domaine
+          https://fixture.invalid/
+          ## Thématique
+          Équipement de randonnée.
+          ## Rubriques actives
+          Guides.
+          ## Exemples de référence
+          Guide de préparation d’une sortie.
+          ## Marques
+          NEEDS_OWNER_INPUT
+          ## Sources prioritaires
+          Notices des fabricants.
+          ## Frontières éditoriales
+          Les guides expliquent les préparatifs et les comparatifs évaluent les produits.
+          ## Alternatives hors thématique
+          La location pour un usage ponctuel.
+          PROFILE
           scripts_dir="$PWD/scripts"
           cd "$fixture"
           bash "$scripts_dir/sync-agents.sh" v0.0.0
