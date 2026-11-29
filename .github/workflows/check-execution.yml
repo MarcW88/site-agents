@@ -28,7 +28,7 @@ jobs:
           ref: refs/tags/${{ inputs.version }}
           path: .site-agents-checker
           persist-credentials: false
-      - name: Check the traces for changed HTML pages
+      - name: Render changed sources and check editorial traces
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EXECUTION_CONFIG: ${{ inputs.config }}

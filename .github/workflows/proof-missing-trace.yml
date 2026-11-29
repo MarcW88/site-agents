@@ -1,0 +1,15 @@
+name: Proof missing-trace
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-execution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 tests/editorial-execution-fixture.py missing-trace "$GITHUB_STEP_SUMMARY"
