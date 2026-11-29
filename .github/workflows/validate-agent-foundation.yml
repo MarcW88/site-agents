@@ -62,7 +62,7 @@ jobs:
           python3 tests/editorial-execution-fixture.py complete "$GITHUB_STEP_SUMMARY"
       - name: Assert invalid editorial outputs fail
         run: |
-          for mode in missing-trace no-render outside post-merge; do
+          for mode in missing-trace no-render outside post-merge missing-step inactive; do
             if python3 tests/editorial-execution-fixture.py "$mode"; then
               echo "The checker accepted the $mode fixture." >&2
               exit 1

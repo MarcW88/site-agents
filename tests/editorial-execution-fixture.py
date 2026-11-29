@@ -34,7 +34,7 @@ def trace(mode):
         {"name": name, "status": "OK", "checked": f"Contrôle de test {name}",
          "corrected": "Aucune correction requise sur la page de test.",
          "evidence": f"Extrait de test pour {name}"}
-        for name in STEPS if mode != "missing-ai-slop" or name != "anti-ai-slop"
+        for name in STEPS if mode != "missing-step" or name != "anti-ai-slop"
     ]
     steps[-1].update(
         result="PASS — READY_FOR_HUMAN_VALIDATION",
