@@ -67,8 +67,8 @@ Un PASS n'autorise jamais l'indexation ou le merge automatiquement.
 Lire avant l'analyse :
 
 - `AGENTS.md` et, si nécessaire, `DESIGN.md` ;
-- `usage-workflow.config.yaml` ;
-- la page cible et son fichier `.content/usages/<slug>.json` lorsqu'il existe ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
+- la page cible et son fichier `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` lorsqu'il existe ;
 - les pages `/usages/` proches ;
 - les comparatifs, guides et pages marques qui répondent à des sous-questions voisines ;
 - les données historiques disponibles : analyse sémantique, GSC, logs ou autres signaux pertinents ;
@@ -342,7 +342,7 @@ Exécuter uniquement sur une version considérée terminée.
 Exécuter :
 
 ```bash
-python3 validate_usage_workflow.py
+Exécuter le `validate_command` de la rubrique dans `editorial-execution.json`
 ```
 
 Le PASS machine est un plancher structurel, jamais une validation JTBD ou éditoriale.

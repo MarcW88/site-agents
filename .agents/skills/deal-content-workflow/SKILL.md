@@ -32,10 +32,10 @@ Un bon plan n'est pas un prix barré. Une page `/bons-plans/` doit permettre au 
 Lire :
 
 - `AGENTS.md` ;
-- `deal-workflow.config.yaml` ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
 - `references/promo-evidence.md` ;
 - page cible et pages sœurs pertinentes ;
-- `.content/deals/<slug>.json` ;
+- `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` ;
 - pages marques, produits, comparatifs, guides et usages nécessaires ;
 - sources actuelles de prix, disponibilité et caractéristiques produit.
 
@@ -64,7 +64,7 @@ Il n'y a pas d'audit préalable obligatoire, mais toutes les étapes de preuve, 
 
 # 2. Types de pages — grilles de risque, jamais templates
 
-Types définis dans `deal-workflow.config.yaml` :
+Types définis dans le champ `config` de la rubrique dans `editorial-execution.json` :
 
 - `LIVE_DEALS` : offres réellement intéressantes disponibles maintenant ;
 - `BRAND_DEALS` : promotions et baisses de prix d'une marque ou gamme ;
@@ -102,7 +102,7 @@ Un changement de prix ou de statut n'exige pas automatiquement une réécriture 
 
 ## 3.3 Preuve de l'offre — `fact-check` + registre deals
 
-Avant le plan et avant toute formulation promotionnelle, créer ou mettre à jour `.content/deals/<slug>.json`.
+Avant le plan et avant toute formulation promotionnelle, créer ou mettre à jour `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json`.
 
 Le registre est la source de vérité pour :
 
@@ -199,7 +199,7 @@ Test obligatoire : **la page reste-t-elle utile si tous les liens affiliés disp
 
 # 4. Fraîcheur
 
-Appliquer `deal-workflow.config.yaml`.
+Appliquer le champ `config` de la rubrique dans `editorial-execution.json`.
 
 Repères du dépôt :
 
@@ -273,7 +273,7 @@ Interdictions :
 Après rédaction :
 
 1. réextraire les claims vérifiables ;
-2. comparer chaque offre avec `.content/deals/<slug>.json` ;
+2. comparer chaque offre avec `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` ;
 3. revalider prix, vendeur, disponibilité, prix de référence, date et statut ;
 4. recalculer les remises affichées ;
 5. vérifier que les formulations correspondent au niveau de preuve ;
@@ -353,7 +353,7 @@ Une fois le draft stable, appeler :
 
 Cette étape :
 
-- exécute `python3 validate_deal_workflow.py` ;
+- exécute le `validate_command` de la rubrique dans `editorial-execution.json` ;
 - recontrôle les offres, statuts, prix de référence et TTL ;
 - vérifie les preuves et l'intention ;
 - compare la structure aux pages sœurs ;
@@ -374,7 +374,7 @@ En cas de FAIL éditorial, utiliser le nouveau `CONTENT_HANDOFF` produit par l'a
 
 # 13. Persistance
 
-Conserver dans `.content/deals/<slug>.json` au minimum les éléments réellement utilisés :
+Conserver dans `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` au minimum les éléments réellement utilisés :
 
 - intention et rôle ;
 - type de page ;
@@ -400,7 +400,7 @@ Le workflow ne retire jamais `noindex` automatiquement.
 
 Indexation uniquement après :
 
-1. `validate_deal_workflow.py` sans blocker ;
+1. le `validate_command` de la rubrique dans `editorial-execution.json` sans blocker ;
 2. `deal-analysis-workflow / PUBLISH_REVIEW` = `PASS — READY_FOR_HUMAN_VALIDATION` ;
 3. validation humaine explicite ;
 4. instruction explicite de rendre la page indexable.
@@ -419,7 +419,7 @@ seo-keyword + search-intent
         ↓
 seo-content-audit + content-refresh si nécessaire
         ↓
-fact-check + registre .content/deals
+fact-check + registre du champ data_dir dans editorial-execution.json
         ↓
 preuve de prix / statut / fraîcheur
         ↓

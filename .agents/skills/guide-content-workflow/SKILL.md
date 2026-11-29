@@ -37,7 +37,7 @@ Lire avant toute production :
 - `.agents/skills/guide-analysis-workflow/SKILL.md` ;
 - l'audit de la page lorsqu'elle existe ;
 - la page cible et sa source de vérité dans le générateur ;
-- `.content/briefs/<slug>.md` et `.content/reviews/<slug>.md` lorsqu'ils existent ;
+- le brief `<slug>.md` dans l’emplacement défini par le site et le rapport `<slug>.md` dans l’emplacement des revues défini par le site lorsqu'ils existent ;
 - les guides voisins ;
 - les pages usages, comparatifs et marques qui répondent à des sous-questions proches ;
 - les données sémantiques, GSC ou autres signaux disponibles ;
@@ -149,7 +149,7 @@ La page doit rester utile sans lien affilié. Les critères, limites, alternativ
 
 ## Étape 5 — brief propre à la page
 
-Utiliser `content-brief-authoring` comme skill principal de brief et persister le résultat dans `.content/briefs/<slug>.md`, en conservant les champs utiles de `references/brief-template.md`.
+Utiliser `content-brief-authoring` comme skill principal de brief et persister le résultat dans le brief `<slug>.md` dans l’emplacement défini par le site, en conservant les champs utiles de `references/brief-template.md`.
 
 Le brief doit contenir uniquement ce qui change réellement la page :
 
@@ -188,7 +188,7 @@ Règles :
 - ne pas transformer le guide en classement produit ;
 - pour `LIGHT_UPDATE`, ne pas réécrire par réflexe les passages que l'audit a demandé de préserver.
 
-Intégrer le contenu dans la **source de vérité du générateur** (`_generate.py` ou module explicitement chargé), puis régénérer. Ne pas éditer uniquement le HTML généré.
+Si source_of_truth = "generator", intégrer le contenu dans les sources du générateur puis exécuter render_command ; ne jamais éditer le HTML généré à la main. Si source_of_truth = "html", éditer le HTML puis exécuter render_command. Les deux champs sont définis dans editorial-execution.json pour la rubrique.
 
 ---
 
@@ -252,7 +252,7 @@ Passer la main à :
 
 Ce mode exécute :
 
-- `python3 validate_guide_quality.py` pour les blockers machine ;
+- le `validate_command` de la rubrique dans `editorial-execution.json` pour les blockers machine ;
 - les gates substantiels ;
 - la comparaison au cluster.
 
@@ -278,7 +278,7 @@ Le brief peut conserver :
 
 Ils ne remplacent pas la décision de `guide-analysis-workflow`.
 
-Dans `.content/reviews/<slug>.md`, consigner au minimum les passes réellement effectuées, les blockers, les corrections importantes et les risques résiduels. Ne pas marquer un skill `PASS` sur la seule base du validateur machine.
+Dans le rapport `<slug>.md` dans l’emplacement des revues défini par le site, consigner au minimum les passes réellement effectuées, les blockers, les corrections importantes et les risques résiduels. Ne pas marquer un skill `PASS` sur la seule base du validateur machine.
 
 `PUBLISHABLE` exige : PUBLISH_REVIEW PASS + validation humaine + contrôles techniques. L'indexation reste une instruction séparée.
 

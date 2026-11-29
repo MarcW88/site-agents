@@ -15,7 +15,9 @@ git init -q "$scratch"
 (cd "$scratch" && bash "$scripts/sync-agents.sh" "$version")
 
 python3 - "$scratch" "$scripts" <<'PY'
+import json
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -113,6 +115,53 @@ for path in (
             for name in sorted(set(skill_name.findall(content)) - allowlist):
                 if not (actual_root / "skills" / name).is_dir():
                     errors.append(f"Skill introuvable dans {path} : {name}")
+
+execution = Path("editorial-execution.json")
+
+
+def validate_site_path(section, field, value, kind):
+    path = Path(value)
+    if path.is_absolute() or not path.resolve().is_relative_to(Path.cwd()):
+        errors.append(f"{section}: {field} doit pointer vers le site : {value}")
+    elif not getattr(path, kind)():
+        errors.append(f"{section}: {field} introuvable : {value}")
+
+
+def validate_execution(config):
+    if not isinstance(config, dict):
+        raise ValueError("objet JSON attendu")
+    for section, settings in config.items():
+        if not isinstance(settings, dict) or settings.get("active") is not True:
+            continue
+        if settings.get("source_of_truth") not in ("html", "generator"):
+            errors.append(f"{section}: source_of_truth doit être html ou generator")
+        for field, kind in (("config", "is_file"), ("data_dir", "is_dir")):
+            value = settings.get(field)
+            if field not in settings or (value is not None and (
+                not isinstance(value, str) or not value.strip()
+            )):
+                errors.append(f"{section}: {field} doit être un chemin ou null")
+            elif isinstance(value, str):
+                validate_site_path(section, field, value, kind)
+        for field in ("validate_command", "render_command"):
+            command = settings.get(field)
+            if field == "validate_command" and field in settings and command is None:
+                continue
+            if not isinstance(command, str) or not command.strip():
+                errors.append(f"{section}: {field} doit être une commande")
+                continue
+            lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+            lexer.whitespace_split = True
+            script = next((token for token in lexer if token.endswith(".py")), None)
+            if script:
+                validate_site_path(section, field, script, "is_file")
+
+
+try:
+    validate_execution(json.loads(execution.read_text(encoding="utf-8")))
+except (OSError, ValueError) as error:
+    errors.append(f"{execution}: {error}")
+
 
 if errors:
     for error in errors:

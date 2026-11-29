@@ -71,7 +71,7 @@ Pour les contenus du site défini dans `site-profile.md`, exécuter `.agents/ski
 PASS lorsque l'une des deux décisions est explicitement prise :
 
 - `NOT_NEEDED` : aucune image générée n'apporte assez de valeur à la page ;
-- une requête est créée dans `.content/image-requests/` avec un statut cohérent (`PENDING` pour une illustration générique à faible risque, `BLOCKED` lorsqu'une vraie image est nécessaire).
+- une requête est créée dans le dossier des demandes d’images défini par le site avec un statut cohérent (`PENDING` pour une illustration générique à faible risque, `BLOCKED` lorsqu'une vraie image est nécessaire).
 
 Ne jamais créer une image IA uniquement pour remplir la page. Ne jamais utiliser une image générée comme preuve d'un test, comme photo fidèle d'un produit précis, comme capture d'interface ou comme représentation de marque.
 

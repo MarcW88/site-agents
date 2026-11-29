@@ -43,9 +43,9 @@ Un PASS ne retire jamais `noindex,follow` automatiquement.
 Lire avant l'audit :
 
 - `AGENTS.md` ;
-- `brand-workflow.config.yaml` ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
 - page cible et pages sœurs pertinentes ;
-- données persistées dans `.content/brands/` et `.content/reviews/` ;
+- données persistées dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` et le dossier des revues défini par le site ;
 - requêtes, GSC ou autres données historiques lorsqu'elles existent ;
 - sources actuelles lorsque les faits peuvent avoir évolué.
 
@@ -232,7 +232,7 @@ Exécuter uniquement sur un draft considéré terminé.
 Exécuter :
 
 ```bash
-python3 validate_brands.py
+Exécuter le `validate_command` de la rubrique dans `editorial-execution.json`
 ```
 
 Un PASS machine n'est qu'un plancher structurel.
@@ -282,7 +282,7 @@ Par défaut, toutes les pages travaillées restent `noindex,follow`.
 
 Le workflow n'est jamais autorisé à retirer `noindex` seul. Conditions cumulatives avant une future indexation :
 
-1. aucun blocker dans `validate_brands.py` ;
+1. aucun blocker signalé par le `validate_command` de la rubrique dans `editorial-execution.json` ;
 2. `PUBLISH_REVIEW` = `PASS — READY_FOR_HUMAN_VALIDATION` ;
 3. validation humaine explicite ;
 4. instruction explicite de rendre la page indexable.

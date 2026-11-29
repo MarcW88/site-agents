@@ -6,7 +6,7 @@ project:
 content:
   scope:
     - "/comparatifs/"
-  source_of_truth: "comparison_content.py"
+  source_of_truth: "html" # Correspond au champ de la rubrique dans editorial-execution.json.
   content_type: "affiliate-comparison"
   mode: "auto"
 

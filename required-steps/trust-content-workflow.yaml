@@ -46,7 +46,7 @@
       "name": "editorial-qa"
     },
     {
-      "name": "validate_trust_workflow.py"
+      "name": "machine-validation"
     }
   ]
 }

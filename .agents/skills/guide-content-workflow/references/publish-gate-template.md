@@ -92,7 +92,7 @@ indexing_status: noindex
 - Robots : PASS/FAIL
 - Liens / ancres : PASS/FAIL
 - Schema honnête : PASS/FAIL/NON APPLICABLE
-- `python3 validate_guide_quality.py` : PASS/FAIL
+- le `validate_command` de la rubrique dans `editorial-execution.json` : PASS/FAIL
 
 ## 10. Editorial QA
 

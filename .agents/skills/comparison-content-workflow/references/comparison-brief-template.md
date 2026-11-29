@@ -29,7 +29,7 @@ quality_reference: {{quality_reference}}
 Somme : 100
 
 ## 4. Evidence ledger
-Voir `.content/comparisons/<slug>.json`
+Voir `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json`
 
 ## 5. Hypothèses / inconnues
 -

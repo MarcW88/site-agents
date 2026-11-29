@@ -71,7 +71,7 @@ Lire selon disponibilité :
 
 - `AGENTS.md` et `DESIGN.md` si le rendu est concerné ;
 - la page cible ;
-- son brief `.content/briefs/<slug>.md` et son review `.content/reviews/<slug>.md` lorsqu'ils existent ;
+- le brief `<slug>.md` dans l’emplacement défini par le site et le rapport `<slug>.md` dans l’emplacement des revues défini par le site lorsqu'ils existent ;
 - les guides voisins ;
 - les pages usages, comparatifs ou marques qui couvrent des sous-questions proches ;
 - l'analyse sémantique, GSC, historique ou autres signaux disponibles ;
@@ -326,7 +326,7 @@ Exécuter uniquement sur une version considérée terminée.
 Exécuter :
 
 ```bash
-python3 validate_guide_quality.py
+Exécuter le `validate_command` de la rubrique dans `editorial-execution.json`
 ```
 
 Le validateur contrôle uniquement des blockers détectables automatiquement. Il ne valide ni profondeur, ni style, ni exactitude factuelle avec des quotas structurels.

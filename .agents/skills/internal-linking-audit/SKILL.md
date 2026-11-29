@@ -29,35 +29,9 @@ Never invent link gaps. If a page cannot be read, mark it blocked and do not rec
    - unreadable source page -> blocked, no recommendation
 7. Export `index.html`, `action-plan.csv`, and `audit.json`.
 
-## Run The Script
+## Run The Audit
 
-Use the bundled script:
-
-```bash
-python scripts/internal_link_audit.py \
-  --config path/to/config.json \
-  --output path/to/report \
-  --mode basic
-```
-
-For Firecrawl:
-
-```bash
-FIRECRAWL_API_KEY=fc-... python scripts/internal_link_audit.py \
-  --config path/to/config.json \
-  --output path/to/report \
-  --mode firecrawl
-```
-
-For CMS/exported HTML:
-
-```bash
-python scripts/internal_link_audit.py \
-  --config path/to/config.json \
-  --output path/to/report \
-  --mode import \
-  --import-dir path/to/html-export
-```
+Use the site’s configured link-audit tool if available. Pass its configuration and output location. Use basic mode for verified URLs, Firecrawl mode when credentials are available, or import mode and the HTML export directory for CMS exports. Without a configured tool, follow the same extraction and evidence checks using verified pages.
 
 ## Config Shape
 

@@ -26,7 +26,7 @@ Ne jamais utiliser une formulation plus forte que le niveau de preuve disponible
 
 ## Source de vérité
 
-Avant rédaction, créer ou mettre à jour `.content/trust/<slug>.json`.
+Avant rédaction, créer ou mettre à jour `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json`.
 
 Le registre doit contenir au minimum :
 
@@ -207,7 +207,7 @@ Tant que ces éléments ne sont pas confirmés, conserver la page en `LEGAL_PEND
 ## Chaîne de production
 
 1. Audit des claims existants dans la page et le footer.
-2. Création/mise à jour du registre `.content/trust/<slug>.json`.
+2. Création/mise à jour du registre `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json`.
 3. Classification des claims par niveau de preuve.
 4. Suppression ou affaiblissement des formulations non prouvées.
 5. Vérification de cohérence avec les workflows `comparison-content-workflow`, `deal-content-workflow`, `guide-content-workflow` et `brand-content-workflow`.
@@ -221,7 +221,7 @@ Tant que ces éléments ne sont pas confirmés, conserver la page en `LEGAL_PEND
    - `anti-ai-slop` ;
    - `internal-linking-audit` ;
    - `editorial-qa` ;
-   - `validate_trust_workflow.py`.
+   - le `validate_command` de la rubrique dans `editorial-execution.json`.
 
 ## Garde-fous bloquants
 

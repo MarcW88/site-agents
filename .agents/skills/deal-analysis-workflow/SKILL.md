@@ -71,9 +71,9 @@ Un PASS n'autorise jamais à retirer `noindex,follow` sans validation humaine et
 Lire selon disponibilité :
 
 - `AGENTS.md` ;
-- `deal-workflow.config.yaml` ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
 - la page cible et les pages Bons plans voisines ;
-- `.content/deals/<slug>.json` et les autres registres de deals pertinents ;
+- `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` et les autres registres de deals pertinents ;
 - `references/promo-evidence.md` du `deal-content-workflow` ;
 - pages marques, produits, comparatifs, guides et usages nécessaires pour vérifier le contexte produit ;
 - données GSC, sémantiques ou historiques lorsqu'elles existent ;
@@ -163,7 +163,7 @@ Dernière QA générique : intention, valeur originale, factualité, naturel, SE
 
 # 4. Couche custom n°1 — intégrité de l'offre
 
-Les statuts autorisés restent ceux de `deal-workflow.config.yaml` :
+Les statuts autorisés restent ceux de le champ `config` de la rubrique dans `editorial-execution.json` :
 
 - `ACTIVE_VERIFIED`
 - `ACTIVE_STOCK_SENSITIVE`
@@ -173,7 +173,7 @@ Les statuts autorisés restent ceux de `deal-workflow.config.yaml` :
 - `UNVERIFIED`
 - `NOT_STARTED`
 
-Pour chaque offre mentionnée dans le HTML, vérifier qu'elle existe dans `.content/deals/<slug>.json` et que son statut permet la formulation utilisée.
+Pour chaque offre mentionnée dans le HTML, vérifier qu'elle existe dans `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` et que son statut permet la formulation utilisée.
 
 ## Offre active
 
@@ -227,7 +227,7 @@ Un prix inférieur n'est pas automatiquement une bonne affaire si la référence
 
 # 6. Couche custom n°3 — fraîcheur
 
-Appliquer `deal-workflow.config.yaml`.
+Appliquer le champ `config` de la rubrique dans `editorial-execution.json`.
 
 Repères actuels du dépôt :
 
@@ -395,7 +395,7 @@ Exécuter uniquement sur une version considérée terminée.
 Exécuter :
 
 ```bash
-python3 validate_deal_workflow.py
+Exécuter le `validate_command` de la rubrique dans `editorial-execution.json`
 ```
 
 Le validateur machine vérifie uniquement les blockers détectables automatiquement : registres attendus, statuts, champs obligatoires, dates, preuves minimales, présence du HTML et conservation du `noindex`.
@@ -454,7 +454,7 @@ Conserver `noindex,follow` par défaut.
 
 Indexation uniquement après :
 
-1. aucun blocker dans `validate_deal_workflow.py` ;
+1. aucun blocker signalé par le `validate_command` de la rubrique dans `editorial-execution.json` ;
 2. `PUBLISH_REVIEW` = `PASS — READY_FOR_HUMAN_VALIDATION` ;
 3. validation humaine explicite ;
 4. instruction explicite de rendre la page indexable.

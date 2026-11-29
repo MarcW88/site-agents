@@ -30,8 +30,8 @@ Lire également selon pertinence :
 
 - page actuelle ;
 - comparatifs voisins ;
-- `comparison-workflow.config.yaml` ;
-- données `.content/comparisons/` existantes ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
+- données dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` existantes ;
 - GSC / sémantique / historique ;
 - pages marques, usages et guides utiles ;
 - sources actuelles nécessaires.
@@ -246,7 +246,7 @@ Dernière QA générique : intention, valeur, factualité, naturel et utilité s
 
 # 6. Persistance
 
-`.content/comparisons/<slug>.json` est un support méthodologique, **pas un formulaire obligatoire**.
+`<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` est un support méthodologique, **pas un formulaire obligatoire**.
 
 Conserver seulement les champs réellement utilisés, par exemple :
 
