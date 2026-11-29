@@ -1,0 +1,37 @@
+name: Validate agent foundation
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  generic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-generic.sh
+
+  sync-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install and validate a site against the PR revision
+        run: |
+          fixture=$(mktemp -d)
+          git update-ref refs/tags/v0.0.0 HEAD
+          export SITE_AGENTS_REMOTE="$PWD"
+          git init -q "$fixture"
+          cp templates/site-profile.md "$fixture/site-profile.md"
+          scripts_dir="$PWD/scripts"
+          cd "$fixture"
+          bash "$scripts_dir/sync-agents.sh" v0.0.0
+          if [[ -f "$SITE_AGENTS_REMOTE/.github/fixtures/phase2-tamper" ]]; then
+            printf '\nTest de modification.\n' >> .agents/skills/fact-check/SKILL.md
+          fi
+          bash "$scripts_dir/check-agents.sh"

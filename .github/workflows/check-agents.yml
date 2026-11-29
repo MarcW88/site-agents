@@ -1,0 +1,35 @@
+name: Check installed agents
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Version du socle utilisée par le site
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MarcW88/site-agents
+          ref: refs/tags/${{ inputs.version }}
+          path: .site-agents-checker
+          persist-credentials: false
+      - name: Check lock and installed files
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! -f agents.lock || "$(cat agents.lock)" != "$EXPECTED_VERSION" ]]; then
+            echo 'agents.lock doit déclarer la version passée au workflow.' >&2
+            exit 1
+          fi
+          bash .site-agents-checker/scripts/check-agents.sh
