@@ -71,3 +71,23 @@ jobs:
               test "$status" -eq 1
             fi
           done
+      - name: Assert technical and editorial classification
+        run: |
+          for execution in pr post-merge; do
+            for mode in technical affiliate-block; do
+              output=$(python3 tests/editorial-execution-fixture.py "$mode" "" "$execution")
+              echo "$output"
+              grep -F '| TECHNIQUE |' <<< "$output"
+            done
+            for mode in text-change robots-change; do
+              if output=$(python3 tests/editorial-execution-fixture.py "$mode" "" "$execution" 2>&1); then
+                echo "The checker accepted the $mode fixture in $execution." >&2
+                exit 1
+              else
+                status=$?
+                echo "$output"
+                test "$status" -eq 1
+                grep -F '.content/runs/brand/product.json' <<< "$output"
+              fi
+            done
+          done
