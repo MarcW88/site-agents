@@ -51,7 +51,7 @@ def changed_html(root, base):
     pairs = git_output(root, "diff", "--no-renames", "--name-status", "-z",
                        "--diff-filter=AMT", base, "--", "*.html")
     changes = dict(zip(pairs[1::2], pairs[::2]))
-    for path in git_output(root, "ls-files", "--others", "--exclude-standard", "-z", "--", "*.html"):
+    for path in git_output(root, "ls-files", "--others", "-z", "--", "*.html"):
         changes[path] = "A"
     return changes
 
