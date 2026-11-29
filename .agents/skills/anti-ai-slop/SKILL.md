@@ -56,11 +56,7 @@ For repository-level guardrail work, start with:
 - `.specify/memory/product-principles.md`
 - `codex/prompts/00-apply-pack-to-existing-repo.md`
 
-Then run or recommend:
-
-```text
-python tools/validators/check_all.py --root . --format markdown
-```
+Run the configured repository-coherence checks when the site provides them.
 
 For single-artifact review work, start with the original review flow:
 
@@ -102,32 +98,7 @@ Use templates for final deliverables:
 - `templates/design_review_addendum.md`
 - `templates/rewrite_brief_template.md`
 
-Use validator tools for repository coherence:
-
-- `tools/validators/check_all.py`
-- `tools/validators/check_config_integrity.py`
-- `tools/validators/check_task_traceability.py`
-- `tools/validators/check_spec_coverage.py`
-- `tools/validators/check_evidence_links.py`
-- `tools/validators/check_glossary_terms.py`
-- `tools/validators/check_architecture_boundaries.py`
-- `tools/validators/check_dependency_justification.py`
-- `tools/validators/check_manifest_integrity.py`
-- `tools/validators/check_resource_catalog_freshness.py`
-- `tools/validators/check_template_tokens.py`
-- `tools/validators/check_workflow_integrity.py`
-- `tools/validators/check_vague_language.py`
-- `tools/validators/check_placeholders.py`
-
-Repository guardrail helpers:
-
-- `tools/repo_inventory.py`
-- `tools/bootstrap_feature.py`
-- `tools/apply_guardrails.py`
-- `tools/resource_catalog_freshness.py`
-- `dependency-baseline.json`
-
-`check_all.py` supports `--profile pack-self`, `--profile target-repo`, `--profile feature --feature FEATURE_DIR`, and `--profile ci-strict`. Optional shared validator config may live at `config/guardrails.json` or `config/guardrails.yaml`; local `config/guardrails.local.json` overlays are rejected until merge semantics are implemented. Use `--manifest-out` with `tools/apply_guardrails.py` when applying the pack to another repository. Dry-run mode must not write reports or manifests inside the target repository; use `--json-out` outside the target when a dry-run report is needed. Apply plans use the maintained `manifest.txt` surface while excluding test-only files and generated cache artifacts such as `tests/`, `__pycache__`, `*.pyc`, and `.pytest_cache`.
+Use the checks configured by the site for integrity of configuration, manifests, workflows and dependencies, task traceability, specification coverage, evidence, glossary, architecture boundaries, resource freshness, template tokens, placeholders and vague language. Where available, use the site’s inventory, feature setup and guardrail helpers. Review scope and output mode before applying changes. Keep dry runs read-only.
 
 ## Standard review workflow
 

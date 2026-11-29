@@ -7,9 +7,9 @@ Workflow éditorial pour pages de promotions, bons plans, événements commercia
 - `SKILL.md` : orchestration complète.
 - `references/promo-evidence.md` : standard de preuve d'une promotion.
 - `THIRD_PARTY_NOTICES.md` : attribution des briques méthodologiques MIT.
-- `.content/deals/_template.json` : modèle de registre de preuve.
-- `deal-workflow.config.yaml` : types de pages, statuts et TTL.
-- `validate_deal_workflow.py` : garde-fous structurels et de fraîcheur.
+- `_template.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` : modèle de registre de preuve.
+- le champ `config` de la rubrique dans `editorial-execution.json` : types de pages, statuts et TTL.
+- le `validate_command` de la rubrique dans `editorial-execution.json` : garde-fous structurels et de fraîcheur.
 
 ## Philosophie
 
@@ -18,8 +18,8 @@ Une page de deal ne classe pas les produits : elle juge la qualité et la fraîc
 ## Intégration minimale dans un autre repo
 
 1. Copier le skill dans `.agents/skills/deal-content-workflow/`.
-2. Copier le template et créer `.content/deals/<slug>.json`.
-3. Adapter `deal-workflow.config.yaml` aux URLs et TTL du site.
+2. Copier le template et créer `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json`.
+3. Adapter le champ `config` de la rubrique dans `editorial-execution.json` aux URLs et TTL du site.
 4. Adapter le validateur à la liste de pages du projet.
 5. Brancher le générateur HTML sur les registres de preuve.
 6. Exécuter la QA avant toute publication ou indexation.

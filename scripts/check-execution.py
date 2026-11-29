@@ -235,7 +235,7 @@ def validate_trace(root, page, status, section):
             raise ValueError(f"Étape hors ordre : {name}")
         position = index
 
-    gate = "validate_trust_workflow.py" if section == "trust" else "PUBLISH_REVIEW"
+    gate = "machine-validation" if section == "trust" else "PUBLISH_REVIEW"
     _, review = entries[gate]
     if gate == "PUBLISH_REVIEW" and review.get("result") != PASS:
         raise ValueError(f"PUBLISH_REVIEW doit se terminer par {PASS}.")

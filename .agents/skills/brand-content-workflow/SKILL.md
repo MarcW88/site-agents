@@ -28,10 +28,10 @@ Le but n'est pas de produire un texte « SEO complet », mais une page d'affilia
 Lire :
 
 - `AGENTS.md` ;
-- `brand-workflow.config.yaml` ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
 - URL cible et contenu existant le cas échéant ;
 - pages sœurs pertinentes ;
-- `.content/brands/` et `.content/reviews/` ;
+- le dossier `data_dir` de la rubrique dans `editorial-execution.json` et le dossier des revues défini par le site ;
 - données GSC, sémantiques ou historiques disponibles ;
 - sources actuelles nécessaires à la vérification.
 
@@ -294,7 +294,7 @@ Une fois le draft stable, appeler :
 
 Cette étape :
 
-- exécute `python3 validate_brands.py` ;
+- exécute le `validate_command` de la rubrique dans `editorial-execution.json` ;
 - recontrôle les preuves et l'intention ;
 - compare la structure aux pages sœurs ;
 - cherche l'industrialisation éditoriale ;
@@ -312,7 +312,7 @@ Sinon :
 
 # 12. Persistance
 
-Conserver dans `.content/brands/` ou `.content/reviews/` selon le cas :
+Conserver dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` ou le dossier des revues défini par le site selon le cas :
 
 - cadrage de l'intention ;
 - research/evidence brief ;
@@ -334,7 +334,7 @@ Le workflow n'est jamais autorisé à retirer le `noindex` automatiquement.
 
 Conditions cumulatives avant une future indexation :
 
-1. `validate_brands.py` sans blocker ;
+1. le `validate_command` de la rubrique dans `editorial-execution.json` sans blocker ;
 2. `brand-analysis-workflow` / `PUBLISH_REVIEW` = `PASS — READY_FOR_HUMAN_VALIDATION` ;
 3. validation humaine explicite ;
 4. instruction explicite de rendre la page indexable.

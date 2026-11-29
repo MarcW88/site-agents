@@ -46,8 +46,8 @@ Lire selon disponibilité :
 
 - page cible ;
 - pages comparatives voisines ;
-- `comparison-workflow.config.yaml` ;
-- données `.content/comparisons/` associées ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
+- données dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` associées ;
 - GSC / analyse sémantique / historique si disponibles ;
 - SERP actuelle quand l'intention est incertaine ou susceptible d'avoir changé ;
 - pages marques, usages et guides nécessaires au contexte ;
@@ -240,7 +240,7 @@ Un `DEEP_REWRITE` passe au `comparison-content-workflow`.
 
 Après rédaction :
 
-1. exécuter `python3 validate_comparisons.py` ;
+1. exécuter le `validate_command` de la rubrique dans `editorial-execution.json` ;
 2. rejouer les skills pertinents ci-dessus sur la version finale ;
 3. comparer la structure aux pages sœurs ;
 4. vérifier que le verdict est cohérent avec les preuves et les limites ;

@@ -15,6 +15,25 @@ terms = re.compile(
 )
 dutch = re.compile(r"\b(?:het|een|niet|wordt|zonder|pagina|voor)\b", re.IGNORECASE)
 provenance = re.compile(r"^\s*(?:upstream|adapted_via):")
+skill_root = Path(".agents/skills").resolve()
+site_dependency = re.compile(
+    r"(?<![\w./-])(?:\.content/[\w-]+/|(?:[\w.-]+/)*"
+    r"(?:[\w.-]+\.py|[\w.-]+-workflow\.config\.yaml)\b)"
+)
+
+
+def bundled_reference(path, reference):
+    resolved = path.resolve()
+    if not resolved.is_relative_to(skill_root):
+        return False
+    skill = skill_root / resolved.relative_to(skill_root).parts[0]
+    for parent in (skill, path.parent, Path.cwd()):
+        candidate = (parent / reference).resolve()
+        if candidate.is_relative_to(skill) and candidate.exists():
+            return True
+    return False
+
+
 humanizer = Path(".agents/skills/humanizer")
 failed = False
 
@@ -24,6 +43,14 @@ for path in sorted(Path(".agents").rglob("*")):
 
     dutch_count = 0
     for number, line in enumerate(path.read_bytes().decode("utf-8", errors="replace").splitlines(), 1):
+        if path.name in {"SKILL.md", "README.md"} or (
+            path.suffix == ".md" and "references" in path.parts
+        ):
+            for match in site_dependency.finditer(line):
+                reference = match.group()
+                if not bundled_reference(path, reference):
+                    print(f"{path}:{number}: dépendance au site : {reference}")
+                    failed = True
         if provenance.match(line):
             continue
         if terms.search(line) or any(

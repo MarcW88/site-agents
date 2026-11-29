@@ -40,16 +40,16 @@ Une page usage doit rester utile même si aucun produit précis ni lien affilié
 Lire avant toute production :
 
 - `AGENTS.md` et `DESIGN.md` ;
-- `usage-workflow.config.yaml` ;
+- le champ `config` de la rubrique dans `editorial-execution.json` ;
 - `.agents/skills/usage-analysis-workflow/SKILL.md` ;
 - l'audit de la page lorsqu'elle existe ;
-- la page cible et son fichier `.content/usages/<slug>.json` ;
+- la page cible et son fichier `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` ;
 - les autres pages `/usages/` pertinentes ;
 - les guides, comparatifs et pages marques susceptibles de répondre à une sous-question ;
 - les données sémantiques, GSC ou autres signaux disponibles ;
 - les sources nécessaires aux faits actuels.
 
-Créer ou mettre à jour `.content/usages/<slug>.json` **avant la rédaction**.
+Créer ou mettre à jour `<slug>.json` dans le dossier `data_dir` de la rubrique défini dans `editorial-execution.json` **avant la rédaction**.
 
 Ne pas utiliser la mémoire du modèle pour combler un manque factuel.
 
@@ -225,7 +225,7 @@ Règles :
 - ne jamais inventer test, expérience personnelle, autonomie mesurée, prix ou avis utilisateur ;
 - ne pas transformer la page en comparatif produit ;
 - conserver l'état robots de brouillon défini par la politique du site ;
-- intégrer le contenu dans la vraie source de vérité (`usage_content.py` ou module explicitement relié à la génération), pas seulement dans le HTML généré.
+- suivre `source_of_truth` et `render_command` dans `editorial-execution.json` : modifier les sources du générateur si le mode est `generator`, ou le HTML si le mode est `html`, puis exécuter le rendu.
 
 Pour `LIGHT_UPDATE`, ne pas réécrire par réflexe les passages que l'audit a demandé de préserver.
 
