@@ -1,0 +1,52 @@
+{
+  "workflow": "trust-content-workflow",
+  "source": ".agents/skills/trust-content-workflow/SKILL.md",
+  "steps": [
+    {
+      "name": "audit"
+    },
+    {
+      "name": "trust-register"
+    },
+    {
+      "name": "evidence-classification"
+    },
+    {
+      "name": "unsupported-claims"
+    },
+    {
+      "name": "cross-workflow-consistency"
+    },
+    {
+      "name": "writing"
+    },
+    {
+      "name": "fact-check"
+    },
+    {
+      "name": "affiliate-value",
+      "when": "economic-claims"
+    },
+    {
+      "name": "natural-writing"
+    },
+    {
+      "name": "humanizer"
+    },
+    {
+      "name": "general-writing"
+    },
+    {
+      "name": "anti-ai-slop"
+    },
+    {
+      "name": "internal-linking-audit"
+    },
+    {
+      "name": "editorial-qa"
+    },
+    {
+      "name": "validate_trust_workflow.py"
+    }
+  ]
+}

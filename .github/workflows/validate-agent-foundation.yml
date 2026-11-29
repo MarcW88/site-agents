@@ -50,3 +50,14 @@ jobs:
           cd "$fixture"
           bash "$scripts_dir/sync-agents.sh" v0.0.0
           bash "$scripts_dir/check-agents.sh"
+
+  editorial-execution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check editorial execution fixture
+        run: |
+          mode=$(cat .github/fixtures/editorial-execution-mode)
+          python3 tests/editorial-execution-fixture.py "$mode" "$GITHUB_STEP_SUMMARY"

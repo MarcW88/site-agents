@@ -1,0 +1,60 @@
+{
+  "workflow": "brand-content-workflow",
+  "source": ".agents/skills/brand-content-workflow/SKILL.md",
+  "steps": [
+    {
+      "name": "audit",
+      "when": "existing"
+    },
+    {
+      "name": "intention"
+    },
+    {
+      "name": "content-refresh",
+      "when": "refresh"
+    },
+    {
+      "name": "evidence-register"
+    },
+    {
+      "name": "evidence-based-reviews",
+      "when": "experiential"
+    },
+    {
+      "name": "affiliate-value"
+    },
+    {
+      "name": "justified-plan"
+    },
+    {
+      "name": "writing"
+    },
+    {
+      "name": "fact-check"
+    },
+    {
+      "name": "humanizer"
+    },
+    {
+      "name": "general-writing"
+    },
+    {
+      "name": "anti-ai-slop"
+    },
+    {
+      "name": "internal-linking-audit"
+    },
+    {
+      "name": "seo"
+    },
+    {
+      "name": "editorial-qa"
+    },
+    {
+      "name": "render"
+    },
+    {
+      "name": "PUBLISH_REVIEW"
+    }
+  ]
+}

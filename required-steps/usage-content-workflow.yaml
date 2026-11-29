@@ -1,0 +1,64 @@
+{
+  "workflow": "usage-content-workflow",
+  "source": ".agents/skills/usage-content-workflow/SKILL.md",
+  "steps": [
+    {
+      "name": "audit",
+      "when": "existing"
+    },
+    {
+      "name": "intention"
+    },
+    {
+      "name": "jobs-to-be-done"
+    },
+    {
+      "name": "map-workflow"
+    },
+    {
+      "name": "friction-criteria"
+    },
+    {
+      "name": "evidence-register"
+    },
+    {
+      "name": "solution-families"
+    },
+    {
+      "name": "affiliate-value"
+    },
+    {
+      "name": "brief"
+    },
+    {
+      "name": "writing"
+    },
+    {
+      "name": "fact-check"
+    },
+    {
+      "name": "internal-linking-audit"
+    },
+    {
+      "name": "humanizer"
+    },
+    {
+      "name": "general-writing"
+    },
+    {
+      "name": "anti-ai-slop"
+    },
+    {
+      "name": "seo-technical"
+    },
+    {
+      "name": "editorial-qa"
+    },
+    {
+      "name": "render"
+    },
+    {
+      "name": "PUBLISH_REVIEW"
+    }
+  ]
+}

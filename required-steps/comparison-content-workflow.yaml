@@ -1,0 +1,63 @@
+{
+  "workflow": "comparison-content-workflow",
+  "source": ".agents/skills/comparison-content-workflow/SKILL.md",
+  "steps": [
+    {
+      "name": "audit",
+      "when": "existing"
+    },
+    {
+      "name": "seo-keyword"
+    },
+    {
+      "name": "jobs-to-be-done",
+      "when": "usage-context"
+    },
+    {
+      "name": "seo-content-audit",
+      "when": "existing"
+    },
+    {
+      "name": "evidence-based-reviews"
+    },
+    {
+      "name": "evidence-register"
+    },
+    {
+      "name": "affiliate-value"
+    },
+    {
+      "name": "comparison-decision"
+    },
+    {
+      "name": "brief"
+    },
+    {
+      "name": "writing"
+    },
+    {
+      "name": "fact-check"
+    },
+    {
+      "name": "humanizer"
+    },
+    {
+      "name": "general-writing"
+    },
+    {
+      "name": "anti-ai-slop"
+    },
+    {
+      "name": "seo-onpage"
+    },
+    {
+      "name": "seo-technical"
+    },
+    {
+      "name": "editorial-qa"
+    },
+    {
+      "name": "PUBLISH_REVIEW"
+    }
+  ]
+}

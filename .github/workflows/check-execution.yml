@@ -1,0 +1,38 @@
+name: Check editorial execution
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      config:
+        required: false
+        type: string
+        default: editorial-execution.json
+
+permissions:
+  contents: read
+
+jobs:
+  execution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: MarcW88/site-agents
+          ref: refs/tags/${{ inputs.version }}
+          path: .site-agents-checker
+          persist-credentials: false
+      - name: Check the traces for changed HTML pages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EXECUTION_CONFIG: ${{ inputs.config }}
+        run: |
+          python3 .site-agents-checker/scripts/check-execution.py \
+            --base "$BASE_SHA" --config "$EXECUTION_CONFIG" \
+            --summary "$GITHUB_STEP_SUMMARY"
