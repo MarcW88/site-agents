@@ -66,26 +66,36 @@ def run(mode, summary=None, execution="pr"):
         git(root, "config", "user.name", "CI Fixture")
         git(root, "config", "user.email", "fixture@example.invalid")
         page = root / PAGE
-        source = root / SOURCE
-        (root / "render.py").write_text(RENDERER, encoding="utf-8")
-        source.write_text("TITLE = 'Before'\n", encoding="utf-8")
+        html_source = mode in {"html-source", "html-source-overlap"}
+        source_path = "fragments/product.html" if html_source else SOURCE
+        source = root / source_path
+        source.parent.mkdir(parents=True, exist_ok=True)
+        renderer = RENDERER
+        if html_source:
+            renderer = renderer.replace("from brand_reviewed_output import TITLE", "")
+            renderer = renderer[:renderer.index("page.write_text")] + (
+                "page.write_text(Path('fragments/product.html').read_text())\n"
+            )
+        (root / "render.py").write_text(renderer, encoding="utf-8")
+        before = HTML.replace("Fixture", "Before") if html_source else "TITLE = 'Before'\n"
+        source.write_text(before, encoding="utf-8")
         subprocess.run([sys.executable, "render.py"], cwd=root, check=True)
         if mode in CLASSIFICATION_EDITS:
             page.write_text(CLASSIFICATION_HTML, encoding="utf-8")
-        git(root, "add", SOURCE, "render.py", PAGE)
+        git(root, "add", source_path, "render.py", PAGE)
         git(root, "commit", "-qm", "test: create published page fixture")
         base = git(root, "rev-parse", "HEAD")
 
         untouched = mode in {"validator-untouched", "validator-all"}
         if not untouched:
-            source.write_text("TITLE = 'Fixture'\n", encoding="utf-8")
+            source.write_text(HTML if html_source else "TITLE = 'Fixture'\n", encoding="utf-8")
         shared = mode in {"shared-source", "shared-render-once"}
         active_sections = {"brand", "guide", "trust"} if shared else {"brand"}
         config = {
             section: {
                 "active": section in active_sections and mode != "inactive",
                 "paths": [f"{folder}/*.html"],
-                "source_paths": [SOURCE] if section == "brand" else [],
+                "source_paths": [source_path] if section == "brand" else [],
                 "render_command": "true" if mode == "no-render" or mode in CLASSIFICATION_EDITS else "python3 render.py",
             }
             for section, folder in (
@@ -93,6 +103,9 @@ def run(mode, summary=None, execution="pr"):
                 ("brand", "marques"), ("deal", "bons-plans"), ("trust", "confiance"),
             )
         }
+        if mode == "html-source-overlap":
+            config["brand"]["paths"].append("fragments/*.html")
+            config["shared_source_paths"] = [source_path]
         if shared:
             config["shared_source_paths"] = [SOURCE]
             config["guide"]["source_paths"] = [SOURCE]  # Shared classification takes precedence.
@@ -105,7 +118,7 @@ def run(mode, summary=None, execution="pr"):
                 "print(\"fixture validator failure\", file=sys.stderr, flush=True); sys.exit(1)'"
             )
         (root / "editorial-execution.json").write_text(json.dumps(config), encoding="utf-8")
-        files = [SOURCE, "editorial-execution.json"]
+        files = [source_path, "editorial-execution.json"]
         if mode != "missing-trace" and mode not in CLASSIFICATION_EDITS:
             trace_path = root / ".content/runs/brand/product.json"
             trace_path.parent.mkdir(parents=True)

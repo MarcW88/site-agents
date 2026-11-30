@@ -6,6 +6,7 @@ globs), source_paths (source globs) and render_command (a shell command).
 Ignored HTML outside these sections can be listed under ignored_paths.
 shared_source_paths triggers rendering of all active sections without
 requiring output changes in each one. Identical commands run once.
+HTML inputs declared in source paths are excluded from rendered pages.
 Run --post-merge before committing or pushing regenerated output to verify
 the worktree without rendering it a second time.
 Run --all-validators to check committed HTML without rendering or checking traces.
@@ -52,13 +53,13 @@ def git_output(root, *args):
     return subprocess.check_output(["git", *args], cwd=root).decode().split("\0")[:-1]
 
 
-def changed_html(root, base):
+def changed_html(root, base, source_paths):
     pairs = git_output(root, "diff", "--no-renames", "--name-status", "-z",
                        "--diff-filter=AMT", base, "--", "*.html")
     changes = dict(zip(pairs[1::2], pairs[::2]))
     for path in git_output(root, "ls-files", "--others", "-z", "--", "*.html"):
         changes[path] = "A"
-    return changes
+    return {path: status for path, status in changes.items() if not matches(path, source_paths)}
 
 
 def paths_for(value, key):
@@ -266,7 +267,6 @@ def validate(root, base, head, config_path, post_merge, all_validators):
     )
     shared_changed = any(matches(path, shared_paths) for path in source_changes)
     section_changes = [path for path in source_changes if not matches(path, shared_paths)]
-    before_render = () if all_validators else changed_html(root, base)
     affected = set()
     touched = set()
     render_results = {}
@@ -275,8 +275,9 @@ def validate(root, base, head, config_path, post_merge, all_validators):
             routes[section] = get_routes(config, section)
         except ValueError as error:
             errors[section].append(str(error))
-            continue
-        active, paths, sources, command = routes[section]
+    source_paths = [*shared_paths, *(path for _, _, sources, _ in routes.values() for path in sources)]
+    before_render = () if all_validators else changed_html(root, base, source_paths)
+    for section, (active, paths, sources, command) in routes.items():
         if any(matches(path, sources) for path in section_changes):
             touched.add(section)
             if not active:
@@ -301,7 +302,7 @@ def validate(root, base, head, config_path, post_merge, all_validators):
     rendered = {section: [] for section in SECTIONS}
     outside = []
     technical = []
-    html_changes = {} if all_validators else changed_html(root, base)
+    html_changes = {} if all_validators else changed_html(root, base, source_paths)
     for page, status in html_changes.items():
         matching = [
             section for section, (_, patterns, _, _) in routes.items()
