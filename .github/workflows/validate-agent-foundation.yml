@@ -117,3 +117,14 @@ jobs:
             test "$status" -eq 1
             grep -F 'source modifiée, aucune page rendue' <<< "$output"
           fi
+      - name: Assert HTML inputs are excluded from rendered pages
+        run: |
+          for mode in html-source html-source-overlap; do
+            output=$(python3 tests/editorial-execution-fixture.py "$mode")
+            echo "$output"
+            grep -F '| brand | VALIDÉ |' <<< "$output"
+            if grep -F 'fragments/product.html' <<< "$output"; then
+              echo "The checker counted an HTML input as output." >&2
+              exit 1
+            fi
+          done
