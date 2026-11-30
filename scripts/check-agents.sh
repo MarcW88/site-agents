@@ -26,6 +26,12 @@ from pathlib import Path
 expected_root = Path(sys.argv[1]) / ".agents"
 actual_root = Path(".agents")
 errors = []
+expected_types = expected_root.parent / "page-types.json"
+actual_types = Path("page-types.json")
+if expected_types.is_file() and (
+    not actual_types.is_file() or actual_types.read_bytes() != expected_types.read_bytes()
+):
+    errors.append("page-types.json ne correspond pas à la version déclarée.")
 
 
 def entries(root):

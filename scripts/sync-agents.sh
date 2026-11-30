@@ -23,6 +23,11 @@ tar -xf "$scratch/agents.tar" -C "$scratch"
         LC_ALL=C sort -z | xargs -0 -r sha256sum
 ) > "$scratch/.agents/MANIFEST.sha256"
 
+if git -C "$scratch/source" cat-file -e FETCH_HEAD:page-types.json 2>/dev/null; then
+    git -C "$scratch/source" show FETCH_HEAD:page-types.json > "$scratch/page-types.json"
+    mv -- "$scratch/page-types.json" page-types.json
+fi
+
 rm -rf -- .agents
 mv -- "$scratch/.agents" .agents
 printf '%s\n' "$version" > agents.lock
