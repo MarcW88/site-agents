@@ -101,3 +101,19 @@ jobs:
               fi
             fi
           done
+      - name: Assert shared sources and deduplicated renders
+        run: |
+          python3 tests/editorial-execution-fixture.py shared-source
+          output=$(python3 tests/editorial-execution-fixture.py shared-render-once)
+          echo "$output"
+          test "$(grep -xcF 'fixture-render-invocation' <<< "$output")" -eq 1
+          grep -xF 'Commandes de rendu exécutées : 1' <<< "$output"
+          if output=$(python3 tests/editorial-execution-fixture.py no-render 2>&1); then
+            echo "An exclusive source was accepted without changed HTML." >&2
+            exit 1
+          else
+            status=$?
+            echo "$output"
+            test "$status" -eq 1
+            grep -F 'source modifiée, aucune page rendue' <<< "$output"
+          fi
