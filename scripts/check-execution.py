@@ -31,7 +31,8 @@ import sys
 
 CENTRAL = Path(__file__).resolve().parent.parent
 PASS = "PASS — READY_FOR_HUMAN_VALIDATION"
-SECTIONS = ("guide", "usage", "comparison", "brand", "deal", "trust")
+PAGE_TYPES = json.loads((CENTRAL / "page-types.json").read_text(encoding="utf-8"))
+SECTIONS = tuple(PAGE_TYPES)
 
 
 def read_json(path):
@@ -196,7 +197,7 @@ def validate_trace(root, page, status, section):
     slug = relative.parent.name if relative.name == "index.html" else relative.stem
     trace_file = root / ".content" / "runs" / section / f"{slug}.json"
     trace = read_json(trace_file)
-    workflow = f"{section}-content-workflow"
+    workflow = PAGE_TYPES[section]["content"]
     if trace.get("workflow") != workflow:
         raise ValueError(f"Workflow attendu : {workflow}")
     page_type = required_text(trace, "type")
@@ -207,7 +208,7 @@ def validate_trace(root, page, status, section):
     if page_type == "REVIEW" and section == "brand":
         context["experiential"] = True
 
-    spec = read_json(CENTRAL / "required-steps" / f"{workflow}.yaml")
+    spec = read_json(CENTRAL / PAGE_TYPES[section]["required_steps"])
     steps = trace.get("steps")
     if not isinstance(steps, list):
         raise ValueError("Liste steps absente.")

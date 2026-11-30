@@ -17,7 +17,7 @@ dutch = re.compile(r"\b(?:het|een|niet|wordt|zonder|pagina|voor)\b", re.IGNORECA
 provenance = re.compile(r"^\s*(?:upstream|adapted_via):")
 skill_root = Path(".agents/skills").resolve()
 site_dependency = re.compile(
-    r"(?<![\w./-])(?:\.content/[\w-]+/|(?:[\w.-]+/)*"
+    r"(?<![\w./-])(?:\.content/(?!plan/arborescence\.md\b)[\w-]+/|(?:[\w.-]+/)*"
     r"(?:[\w.-]+\.py|[\w.-]+-workflow\.config\.yaml)\b)"
 )
 

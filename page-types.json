@@ -1,0 +1,32 @@
+{
+  "guide": {
+    "analysis": "guide-analysis-workflow",
+    "content": "guide-content-workflow",
+    "required_steps": "required-steps/guide-content-workflow.yaml"
+  },
+  "usage": {
+    "analysis": "usage-analysis-workflow",
+    "content": "usage-content-workflow",
+    "required_steps": "required-steps/usage-content-workflow.yaml"
+  },
+  "comparison": {
+    "analysis": "comparison-analysis-workflow",
+    "content": "comparison-content-workflow",
+    "required_steps": "required-steps/comparison-content-workflow.yaml"
+  },
+  "brand": {
+    "analysis": "brand-analysis-workflow",
+    "content": "brand-content-workflow",
+    "required_steps": "required-steps/brand-content-workflow.yaml"
+  },
+  "deal": {
+    "analysis": "deal-analysis-workflow",
+    "content": "deal-content-workflow",
+    "required_steps": "required-steps/deal-content-workflow.yaml"
+  },
+  "trust": {
+    "analysis": null,
+    "content": "trust-content-workflow",
+    "required_steps": "required-steps/trust-content-workflow.yaml"
+  }
+}
