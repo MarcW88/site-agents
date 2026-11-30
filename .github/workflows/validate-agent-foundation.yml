@@ -51,6 +51,23 @@ jobs:
       - name: Check editorial execution fixture
         run: |
           python3 tests/editorial-execution-fixture.py complete "$GITHUB_STEP_SUMMARY"
+      - name: Verify checklist coverage and visible excerpts
+        run: |
+          for mode in findings-missing findings-after-absent findings-before-present findings-no-reason; do
+            case "$mode" in
+              findings-missing) expected='point de contrôle manquant';;
+              findings-after-absent) expected='extrait après absent';;
+              findings-before-present) expected='extrait avant encore présent';;
+              findings-no-reason) expected='raison manquante';;
+            esac
+            if output=$(python3 tests/editorial-execution-fixture.py "$mode" 2>&1); then
+              echo "The checker accepted $mode." >&2
+              exit 1
+            else
+              test "$?" -eq 1
+              grep -F "$expected" <<< "$output"
+            fi
+          done
       - name: Assert invalid editorial outputs fail
         run: |
           for mode in missing-trace no-render outside post-merge missing-step inactive; do

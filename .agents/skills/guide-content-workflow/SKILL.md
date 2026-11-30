@@ -314,3 +314,11 @@ Ne pas ajouter :
 - deuxième copie des règles de `fact-check`, SEO, rédaction, humanisation ou QA déjà présentes dans les skills spécialisés.
 
 La couche custom doit rester limitée au routing Guide, aux frontières de catégorie et à l'intégration dans la source de vérité du site.
+
+## Traces des passes éditoriales
+
+Pour chaque étape concernée (humanizer, anti-ai-slop, general-writing, natural-writing ou fact-check), remplir `findings` avec un objet par identifiant du `checklist.json` du skill. Utiliser `ABSENT`, `CORRIGÉ` avec les extraits exacts `avant` et `après`, ou `CONSERVÉ` avec une `raison`. Vérifier les extraits sur le texte visible du rendu final.
+
+## Vérifier la PR après chaque push
+
+Lire le résultat de **check-site-agents** après chaque push sur une PR. Si le contrôle est rouge, lire l’erreur, reprendre la passe en cause sur la page, corriger la trace à partir du travail réellement effectué, repousser et relire le résultat. Faire au maximum trois tentatives. Si le contrôle reste rouge, répondre **BLOQUÉ** avec l’erreur exacte et le lien du run. Répondre **FAIT** uniquement si le dernier run de la PR est vert.
