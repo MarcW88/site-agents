@@ -3,6 +3,7 @@ set -eu
 
 cd "$(dirname -- "$0")/.."
 python3 - <<'PY'
+import os
 import re
 import sys
 from pathlib import Path
@@ -36,6 +37,21 @@ def bundled_reference(path, reference):
 
 humanizer = Path(".agents/skills/humanizer")
 failed = False
+
+html_allowed = {".agents", "templates", "tests"}
+
+for directory, subdirs, files in os.walk("."):
+    subdirs[:] = sorted(name for name in subdirs if name != ".git")
+    parent = Path(directory)
+    if parent.name == ".content" and "runs" in subdirs:
+        print(f"{parent / 'runs'}: dossier de traces éditoriales interdit")
+        failed = True
+    if parent.parts and parent.parts[0] in html_allowed:
+        continue
+    for name in sorted(files):
+        if Path(name).suffix.lower() == ".html":
+            print(f"{parent / name}: fichier HTML hors des dossiers autorisés")
+            failed = True
 
 for path in sorted(Path(".agents").rglob("*")):
     if not path.is_file() or path.name == "THIRD_PARTY_NOTICES.md":
