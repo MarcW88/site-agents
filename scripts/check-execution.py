@@ -6,6 +6,7 @@ globs), source_paths (source globs) and render_command (a shell command).
 Ignored HTML outside these sections can be listed under ignored_paths.
 Run --post-merge before committing or pushing regenerated output to verify
 the worktree without rendering it a second time.
+Run --all-validators to check committed HTML without rendering or checking traces.
 A page at section/slug/index.html or section/slug.html uses
 .content/runs/<section>/slug.json. The trace records workflow, type, optional boolean
 context flags from the workflow specification, and ordered steps. Each step
@@ -17,6 +18,7 @@ of that HTML as rendered_sha256.
 import argparse
 from fnmatch import fnmatchcase
 import hashlib
+from html import escape
 from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
@@ -249,12 +251,16 @@ def validate_trace(root, page, status, section):
         raise ValueError(f"{gate} ne couvre pas la version actuelle de {page}.")
 
 
-def validate(root, base, head, config_path, post_merge):
+def validate(root, base, head, config_path, post_merge, all_validators):
     config = read_json(config_path)
     ignored = paths_for({"ignored_paths": config.get("ignored_paths", [])}, "ignored_paths")
     routes = {}
     errors = {section: [] for section in SECTIONS}
-    source_changes = git_output(root, "diff", "--no-renames", "--name-only", "-z", base, head, "--")
+    source_changes = () if all_validators else git_output(
+        root, "diff", "--no-renames", "--name-only", "-z", base, head, "--"
+    )
+    before_render = () if all_validators else changed_html(root, base)
+    affected = set()
     touched = set()
     for section in SECTIONS:
         try:
@@ -262,12 +268,14 @@ def validate(root, base, head, config_path, post_merge):
         except ValueError as error:
             errors[section].append(str(error))
             continue
-        active, _, sources, command = routes[section]
+        active, paths, sources, command = routes[section]
         if any(matches(path, sources) for path in source_changes):
             touched.add(section)
             if not active:
                 errors[section].append("Source modifiée dans une rubrique non activée.")
-            elif not post_merge:
+        if section in touched or any(matches(page, paths) for page in before_render):
+            affected.add(section)
+            if active and not post_merge:
                 print(f"{section}: rendu des sources modifiées.", flush=True)
                 result = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", command],
                                         cwd=root, check=False)
@@ -277,7 +285,8 @@ def validate(root, base, head, config_path, post_merge):
     rendered = {section: [] for section in SECTIONS}
     outside = []
     technical = []
-    for page, status in changed_html(root, base).items():
+    html_changes = {} if all_validators else changed_html(root, base)
+    for page, status in html_changes.items():
         matching = [
             section for section, (_, patterns, _, _) in routes.items()
             if matches(page, patterns)
@@ -298,6 +307,27 @@ def validate(root, base, head, config_path, post_merge):
             except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 errors[section].append(f"{page} : {error}")
 
+    validator_failures = {}
+    if not post_merge:
+        for section, (active, _, _, _) in routes.items():
+            if not active or not (all_validators or section in affected or rendered[section]):
+                continue
+            command = config[section].get("validate_command")
+            if command is None:
+                continue
+            if not isinstance(command, str) or not command.strip():
+                errors[section].append("validate_command doit contenir une commande ou null.")
+                continue
+            print(f"{section}: validate_command", flush=True)
+            result = subprocess.run(
+                ["bash", "-e", "-o", "pipefail", "-c", command],
+                cwd=root, check=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                encoding="utf-8", errors="replace",
+            )
+            if result.returncode:
+                errors[section].append(f"validate_command a échoué (code {result.returncode}).")
+                validator_failures[section] = "\n".join(result.stdout.splitlines()[-20:])
+
     summary = ["| Rubrique ou page | État |", "| --- | --- |"]
     success = not outside
     for section in SECTIONS:
@@ -317,6 +347,9 @@ def validate(root, base, head, config_path, post_merge):
         for page in sorted(pages):
             summary.append(f"| `{page.replace('|', '&#124;')}` | {state} |")
     print("\n".join(summary))
+    for section, tail in validator_failures.items():
+        print(f"{section}: dernières lignes du validateur\n{tail}", file=sys.stderr)
+        summary.extend(["", f"### {section} — sortie du validateur", "", f"<pre>{escape(tail)}</pre>"])
     return success, summary
 
 
@@ -324,16 +357,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--config", type=Path, default=Path("editorial-execution.json"))
-    parser.add_argument("--base", required=True)
+    parser.add_argument("--base")
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--summary", type=Path)
-    parser.add_argument("--post-merge", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--post-merge", action="store_true")
+    mode.add_argument("--all-validators", action="store_true")
     args = parser.parse_args()
-    if any(not re.fullmatch(r"[a-f0-9]{40}|HEAD", rev) for rev in (args.base, args.head)):
+    if not args.all_validators and not args.base:
+        parser.error("--base est requis hors du mode --all-validators.")
+    if any(rev and not re.fullmatch(r"[a-f0-9]{40}|HEAD", rev) for rev in (args.base, args.head)):
         parser.error("--base et --head exigent un SHA Git complet ou HEAD.")
     root = args.root.resolve()
     try:
-        success, summary = validate(root, args.base, args.head, root / args.config, args.post_merge)
+        success, summary = validate(root, args.base, args.head, root / args.config, args.post_merge, args.all_validators)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(error, file=sys.stderr)
         summary = ["| Rubrique | État |", "| --- | --- |"] + [

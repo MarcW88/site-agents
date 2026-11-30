@@ -81,3 +81,23 @@ jobs:
               fi
             done
           done
+      - name: Assert changed and scheduled validators run
+        run: |
+          python3 tests/editorial-execution-fixture.py validator-untouched
+          for mode in validator-touched validator-all; do
+            summary=$(mktemp)
+            if python3 tests/editorial-execution-fixture.py "$mode" "$summary"; then
+              echo "The checker accepted the $mode fixture." >&2
+              exit 1
+            else
+              status=$?
+              test "$status" -eq 1
+              grep -F '| brand | EN ÉCHEC |' "$summary"
+              grep -F 'fixture validator failure' "$summary"
+              grep -xF '24' "$summary"
+              if grep -xF '1' "$summary"; then
+                echo "The summary contains more than the last 20 lines." >&2
+                exit 1
+              fi
+            fi
+          done
