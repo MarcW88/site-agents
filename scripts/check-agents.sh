@@ -15,9 +15,11 @@ git init -q "$scratch"
 (cd "$scratch" && bash "$scripts/sync-agents.sh" "$version")
 
 python3 - "$scratch" "$scripts" <<'PY'
+from fnmatch import fnmatchcase
 import json
 import re
 import shlex
+import subprocess
 import sys
 from pathlib import Path
 
@@ -157,8 +159,34 @@ def validate_execution(config):
                 validate_site_path(section, field, script, "is_file")
 
 
+def patterns(settings, field):
+    values = settings.get(field, [])
+    if not isinstance(values, list) or not all(isinstance(item, str) for item in values):
+        raise ValueError(f"{field} doit contenir une liste de motifs.")
+    return values
+
+
+def validate_path_overlap(config):
+    sections = [section for section in config.values() if isinstance(section, dict)]
+    page_paths = [pattern for section in sections for pattern in patterns(section, "paths")]
+    source_paths = patterns(config, "shared_source_paths") + [
+        pattern for section in sections for pattern in patterns(section, "source_paths")
+    ]
+    if not page_paths or not source_paths:
+        return
+    inventory = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--others"])
+    for path in sorted(set(inventory.decode().split("\0")) - {""}):
+        if (any(fnmatchcase(path, pattern) for pattern in page_paths)
+                and any(fnmatchcase(path, pattern) for pattern in source_paths)
+                and Path(path).is_file()):
+            errors.append(f"fichier déclaré à la fois comme page et comme source : {path}")
+
+
+
 try:
-    validate_execution(json.loads(execution.read_text(encoding="utf-8")))
+    config = json.loads(execution.read_text(encoding="utf-8"))
+    validate_execution(config)
+    validate_path_overlap(config)
 except (OSError, ValueError) as error:
     errors.append(f"{execution}: {error}")
 

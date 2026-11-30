@@ -25,7 +25,7 @@ jobs:
         run: bash tests/agent-config-fixture.sh complete
       - name: Assert site dependencies and invalid execution settings fail
         run: |
-          for mode in skill-dependency missing-source missing-validator; do
+          for mode in skill-dependency missing-source missing-validator overlap-source overlap-shared; do
             if output=$(bash tests/agent-config-fixture.sh "$mode" 2>&1); then
               echo "The checker accepted the $mode fixture." >&2
               exit 1
@@ -37,6 +37,7 @@ jobs:
                 skill-dependency) grep -F 'dépendance au site : validate_brands.py' <<< "$output";;
                 missing-source) grep -F 'source_of_truth doit être html ou generator' <<< "$output";;
                 missing-validator) grep -F 'validate_command introuvable : editorial/absent.py' <<< "$output";;
+                overlap-*) grep -F 'fichier déclaré à la fois comme page et comme source : published/page.html' <<< "$output";;
               esac
             fi
           done
@@ -128,3 +129,27 @@ jobs:
               exit 1
             fi
           done
+
+
+  site-configurations:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        repository: [bloc-notes-numerique, rangement-atelier]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: MarcW88/${{ matrix.repository }}
+          ref: main
+          path: checked-site
+          persist-credentials: false
+      - name: Validate the current site configuration
+        run: |
+          git update-ref refs/tags/v0.0.0 HEAD
+          export SITE_AGENTS_REMOTE="$PWD"
+          cd checked-site
+          bash ../scripts/sync-agents.sh v0.0.0
+          bash ../scripts/check-agents.sh
