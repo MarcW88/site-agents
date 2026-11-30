@@ -153,6 +153,7 @@ jobs:
           cd checked-site
           bash ../scripts/sync-agents.sh v0.0.0
           bash ../scripts/check-agents.sh
+          python3 ../tests/arborescence-router-fixture.py . | tee -a "$GITHUB_STEP_SUMMARY"
 
   arborescence-router:
     runs-on: ubuntu-latest
