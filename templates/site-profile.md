@@ -33,3 +33,5 @@ Préciser, avec des exemples d’URL, comment distinguer les rubriques couvrant 
 ## Alternatives hors thématique
 
 Lister les autres solutions qui répondent au même besoin et les situations où elles sont pertinentes.
+
+## Typage

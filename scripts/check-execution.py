@@ -284,7 +284,7 @@ def validate(root, base, head, config_path, post_merge, all_validators):
             if not active:
                 errors[section].append("Source modifiée dans une rubrique non activée.")
         if (active and shared_changed) or section in touched or any(
-            matches(page, paths) for page in before_render
+            matches(page, paths) and not matches(page, ignored) for page in before_render
         ):
             affected.add(section)
             if active and not post_merge:
@@ -305,11 +305,13 @@ def validate(root, base, head, config_path, post_merge, all_validators):
     technical = []
     html_changes = {} if all_validators else changed_html(root, base, source_paths)
     for page, status in html_changes.items():
+        if matches(page, ignored):
+            continue
         matching = [
             section for section, (_, patterns, _, _) in routes.items()
             if matches(page, patterns)
         ]
-        if not matching and not matches(page, ignored):
+        if not matching:
             outside.append(page)
         for section in matching:
             rendered[section].append(page)
