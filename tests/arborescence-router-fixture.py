@@ -42,6 +42,12 @@ def check_synthetic(theme, base, labels, truth):
         (site / "site-profile.md").write_text("## Typage\n\n- trust: convention propre\n")
         types = ["comparison", "guide", "usage", "brand", "deal", "trust"]
         entries = ["/", f"/{base}/"]
+        hubs_by_title = {
+            f"/{base}/ensemble/": "Équipements et accessoires",
+            f"/{base}/panorama/": "Tous les produits",
+            f"/{base}/inventaire/": "Catalogue",
+        }
+        entries.extend({"url": url, "title": title} for url, title in hubs_by_title.items())
         entries.extend({"url": f"/{base}/{kind}/", "title": label}
                        for kind, label in zip(types, labels))
         entries.extend([
@@ -64,7 +70,7 @@ def check_synthetic(theme, base, labels, truth):
         for kind in types:
             assert rows[f"/{base}/{kind}/"][0] == kind, table
         assert rows[f"/{base}/alias/"][-2:] == ["DOUBLON", f"même nom principal avec /{base}/autre/"], table
-        for path in ("/", f"/{base}/"):
+        for path in ("/", f"/{base}/", *hubs_by_title):
             assert rows[path][0] == "HUB", table
             assert rows[path][3] == ("édition HTML manuelle" if truth == "html" else "render_command du site")
         assert rows[f"/{base}/ancienne/"][-2] == "HORS LISTE", table
@@ -75,7 +81,10 @@ def check_synthetic(theme, base, labels, truth):
             assert rows[f"/{base}/{slug}/"][-2] == "DOUBLON", table
         assert all(row[-1] != "—" for row in rows.values()
                    if row[-2] in {"DOUBLON", "À TRANCHER"}), table
-        assert json.loads(config.read_text())["ignored_paths"] == ["index.html", f"{base}/index.html"]
+        assert json.loads(config.read_text())["ignored_paths"] == [
+            "index.html", f"{base}/index.html",
+            *(f"{url.strip('/')}/index.html" for url in hubs_by_title),
+        ]
         assert (site / ".content/plan/arborescence.md").read_text() == table
         print(f"## {theme}\n\n{table}")
 

@@ -89,6 +89,15 @@ def profile_rules(profile, types):
     return rules
 
 
+def is_hub_title(title):
+    label = normalize(title)
+    return bool(re.match(
+        r"^(?:catalogue|equipements|tous les|toutes les|ensemble des|"
+        r"toutes nos|tous nos|toutes les categories|accueil)\b",
+        label,
+    ))
+
+
 def default_type(title):
     label = normalize(title)
     if not label:
@@ -191,6 +200,9 @@ def plan(entries, config, types, inventory, profile):
                 hub_children[route_paths[str(parent).rstrip("/")]].append(path)
     if "index.html" in routes:
         hub_children.setdefault("index.html", [])
+    for path, entry in routes.items():
+        if is_hub_title(entry["title"]):
+            hub_children.setdefault(path, [])
     duplicates = duplicate_reasons(routes, hub_children)
     overrides = profile_rules(profile, types)
     rows = []
