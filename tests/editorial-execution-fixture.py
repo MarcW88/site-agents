@@ -79,9 +79,11 @@ def run(mode, summary=None, execution="pr"):
         untouched = mode in {"validator-untouched", "validator-all"}
         if not untouched:
             source.write_text("TITLE = 'Fixture'\n", encoding="utf-8")
+        shared = mode in {"shared-source", "shared-render-once"}
+        active_sections = {"brand", "guide", "trust"} if shared else {"brand"}
         config = {
             section: {
-                "active": section == "brand" and mode != "inactive",
+                "active": section in active_sections and mode != "inactive",
                 "paths": [f"{folder}/*.html"],
                 "source_paths": [SOURCE] if section == "brand" else [],
                 "render_command": "true" if mode == "no-render" or mode in CLASSIFICATION_EDITS else "python3 render.py",
@@ -91,6 +93,12 @@ def run(mode, summary=None, execution="pr"):
                 ("brand", "marques"), ("deal", "bons-plans"), ("trust", "confiance"),
             )
         }
+        if shared:
+            config["shared_source_paths"] = [SOURCE]
+            config["guide"]["source_paths"] = [SOURCE]  # Shared classification takes precedence.
+        if mode == "shared-render-once":
+            for section in active_sections:
+                config[section]["render_command"] = "echo fixture-render-invocation && python3 render.py"
         if mode in VALIDATOR_CASES:
             config["brand"]["validate_command"] = (
                 "python3 -c 'import sys; print(*range(25), sep=chr(10), flush=True); "

@@ -4,6 +4,8 @@
 The site config maps each section to active (boolean), paths (rendered HTML
 globs), source_paths (source globs) and render_command (a shell command).
 Ignored HTML outside these sections can be listed under ignored_paths.
+shared_source_paths triggers rendering of all active sections without
+requiring output changes in each one. Identical commands run once.
 Run --post-merge before committing or pushing regenerated output to verify
 the worktree without rendering it a second time.
 Run --all-validators to check committed HTML without rendering or checking traces.
@@ -254,14 +256,20 @@ def validate_trace(root, page, status, section):
 def validate(root, base, head, config_path, post_merge, all_validators):
     config = read_json(config_path)
     ignored = paths_for({"ignored_paths": config.get("ignored_paths", [])}, "ignored_paths")
+    shared_paths = paths_for(
+        {"shared_source_paths": config.get("shared_source_paths", [])}, "shared_source_paths"
+    )
     routes = {}
     errors = {section: [] for section in SECTIONS}
     source_changes = () if all_validators else git_output(
         root, "diff", "--no-renames", "--name-only", "-z", base, head, "--"
     )
+    shared_changed = any(matches(path, shared_paths) for path in source_changes)
+    section_changes = [path for path in source_changes if not matches(path, shared_paths)]
     before_render = () if all_validators else changed_html(root, base)
     affected = set()
     touched = set()
+    render_results = {}
     for section in SECTIONS:
         try:
             routes[section] = get_routes(config, section)
@@ -269,18 +277,26 @@ def validate(root, base, head, config_path, post_merge, all_validators):
             errors[section].append(str(error))
             continue
         active, paths, sources, command = routes[section]
-        if any(matches(path, sources) for path in source_changes):
+        if any(matches(path, sources) for path in section_changes):
             touched.add(section)
             if not active:
                 errors[section].append("Source modifiée dans une rubrique non activée.")
-        if section in touched or any(matches(page, paths) for page in before_render):
+        if (active and shared_changed) or section in touched or any(
+            matches(page, paths) for page in before_render
+        ):
             affected.add(section)
             if active and not post_merge:
-                print(f"{section}: rendu des sources modifiées.", flush=True)
-                result = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", command],
-                                        cwd=root, check=False)
-                if result.returncode:
-                    errors[section].append(f"render_command a échoué (code {result.returncode}).")
+                if command not in render_results:
+                    print(f"{section}: rendu des sources modifiées.", flush=True)
+                    result = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", command],
+                                            cwd=root, check=False)
+                    render_results[command] = result.returncode
+                if render_results[command]:
+                    errors[section].append(
+                        f"render_command a échoué (code {render_results[command]})."
+                    )
+    if not all_validators and not post_merge:
+        print(f"Commandes de rendu exécutées : {len(render_results)}")
 
     rendered = {section: [] for section in SECTIONS}
     outside = []
