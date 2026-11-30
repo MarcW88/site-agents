@@ -498,3 +498,11 @@ Key insight from Wikipedia: "LLMs use statistical algorithms to guess what shoul
 
 This repository modifies the original Humanizer under the MIT License. The
 original copyright and license notice remain in `LICENSE`.
+
+## Trace éditoriale obligatoire
+
+Appliquer chaque point de `checklist.json`, dont les valeurs indiquent les passages sources. Dans l’étape de ce skill, remplir `findings` avec un objet par identifiant de la checklist.
+
+- `{"status":"ABSENT"}` si le point a été vérifié et que le cas est absent ou sans objet.
+- `{"status":"CORRIGÉ","avant":"extrait exact","après":"extrait exact"}` si une correction a été apportée. L’extrait avant doit avoir disparu et l’extrait après doit figurer dans le texte visible final. Pour une suppression, citer le passage avant et le contexte visible tel qu’il apparaît après la suppression.
+- `{"status":"CONSERVÉ","raison":"motif précis"}` si un passage a été conservé, avec justification.

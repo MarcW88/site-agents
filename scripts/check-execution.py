@@ -192,6 +192,38 @@ def is_editorial_change(root, base, page, status):
     return editorial_signature(before) != editorial_signature(rendered.read_text(encoding="utf-8"))
 
 
+FINDING_SKILLS = ("humanizer", "anti-ai-slop", "general-writing", "natural-writing", "fact-check")
+
+
+def validate_findings(name, entry, visible_text):
+    checklist = read_json(CENTRAL / ".agents" / "skills" / name / "checklist.json")
+    findings = entry.get("findings")
+    if not isinstance(findings, dict):
+        raise ValueError(f"{name} : objet findings absent.")
+    for identifier in checklist:
+        finding = findings.get(identifier)
+        label = f"{name} / {identifier}"
+        if not isinstance(finding, dict):
+            raise ValueError(f"{label} : point de contrôle manquant.")
+        status = finding.get("status")
+        if status == "ABSENT":
+            continue
+        if status == "CONSERVÉ":
+            if not isinstance(finding.get("raison"), str) or not finding["raison"].strip():
+                raise ValueError(f"{label} : raison manquante pour CONSERVÉ.")
+            continue
+        if status != "CORRIGÉ":
+            raise ValueError(f"{label} : statut de constat invalide.")
+        avant = " ".join(required_text(finding, "avant").split())
+        apres = " ".join(required_text(finding, "après").split())
+        if apres not in visible_text:
+            raise ValueError(f"{label} : extrait après absent du texte visible.")
+        if avant in visible_text:
+            raise ValueError(f"{label} : extrait avant encore présent dans le texte visible.")
+    if extra := findings.keys() - checklist.keys():
+        raise ValueError(f"{name} : points non déclarés : {', '.join(sorted(extra))}.")
+
+
 def validate_trace(root, page, status, section):
     relative = PurePosixPath(page)
     slug = relative.parent.name if relative.name == "index.html" else relative.stem
@@ -250,9 +282,18 @@ def validate_trace(root, page, status, section):
     html = (root / page).resolve()
     if not html.is_relative_to(root) or not html.is_file():
         raise ValueError(f"HTML rendu introuvable : {page}")
-    digest = hashlib.sha256(html.read_bytes()).hexdigest()
+    rendered = html.read_bytes()
+    digest = hashlib.sha256(rendered).hexdigest()
     if review.get("rendered_sha256") != digest:
         raise ValueError(f"{gate} ne couvre pas la version actuelle de {page}.")
+    parser = EditorialHTML()
+    parser.feed(rendered.decode("utf-8"))
+    parser.close()
+    visible_text = parser.signature()[0]
+    for name in FINDING_SKILLS:
+        if name in entries:
+            validate_findings(name, entries[name][1], visible_text)
+
 
 
 def validate(root, base, head, config_path, post_merge, all_validators):

@@ -8,14 +8,14 @@ import sys
 from tempfile import TemporaryDirectory
 
 CENTRAL = Path(__file__).resolve().parent.parent
-HTML = "<!doctype html><title>Fixture</title>\n"
+HTML = "<!doctype html><title>Fixture</title><p>Guide concret.</p>\n"
 SOURCE = "brand_reviewed_output.py"
 RENDERER = """from pathlib import Path
 from brand_reviewed_output import TITLE
 
 page = Path('marques/product/index.html')
 page.parent.mkdir(parents=True, exist_ok=True)
-page.write_text(f'<!doctype html><title>{TITLE}</title>\\n', encoding='utf-8')
+page.write_text(f'<!doctype html><title>{TITLE}</title><p>Guide concret.</p>\\n', encoding='utf-8')
 """
 PAGE = "marques/product/index.html"
 CLASSIFICATION_HTML = (
@@ -51,6 +51,22 @@ def trace(mode):
          "evidence": f"Extrait de test pour {name}"}
         for name in STEPS if mode != "missing-step" or name != "anti-ai-slop"
     ]
+    for step in steps:
+        checklist = CENTRAL / ".agents/skills" / step["name"] / "checklist.json"
+        if checklist.is_file():
+            step["findings"] = {key: {"status": "ABSENT"} for key in json.loads(checklist.read_text())}
+    findings = next(step["findings"] for step in steps if step["name"] == "humanizer")
+    findings["pattern-01"] = {"status": "CORRIGÉ", "avant": "Introduction générique.",
+                              "après": "Guide concret."}
+    findings["pattern-02"] = {"status": "CONSERVÉ", "raison": "Terme défini dans le contexte."}
+    if mode == "findings-missing":
+        del findings["pattern-01"]
+    if mode == "findings-after-absent":
+        findings["pattern-01"]["après"] = "Détail introuvable."
+    if mode == "findings-before-present":
+        findings["pattern-01"]["avant"] = "Guide concret"
+    if mode == "findings-no-reason":
+        del findings["pattern-02"]["raison"]
     steps[-1].update(
         result="PASS — READY_FOR_HUMAN_VALIDATION",
         rendered_html=PAGE,
