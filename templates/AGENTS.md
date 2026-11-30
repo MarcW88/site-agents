@@ -4,7 +4,7 @@ Pour toute arborescence ou liste de pages, utiliser .agents/skills/arborescence-
 
 ## Vérifier la PR après chaque push
 
-Lire le résultat de `check-site-agents` après chaque push sur une PR. Si le contrôle est rouge, lire l’erreur, reprendre la passe en cause sur la page, corriger la trace à partir du travail réellement effectué, repousser et relire le résultat. Faire au maximum trois tentatives. Si le contrôle reste rouge, répondre **BLOQUÉ** avec l’erreur exacte et le lien du run. Répondre **FAIT** uniquement si le dernier run de la PR est vert.
+Lire le résultat de **check-site-agents** après chaque push sur une PR. Si le contrôle est rouge, lire l’erreur, reprendre la passe en cause sur la page, corriger la trace à partir du travail réellement effectué, repousser et relire le résultat. Faire au maximum trois tentatives. Si le contrôle reste rouge, répondre **BLOQUÉ** avec l’erreur exacte et le lien du run. Répondre **FAIT** uniquement si le dernier run de la PR est vert.
 
 ## Prochaine étape
 
